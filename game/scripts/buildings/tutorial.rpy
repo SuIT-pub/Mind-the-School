@@ -1,0 +1,602 @@
+#######################
+# region SCREENS -----#
+#######################
+
+screen show_building_button(building_key, display, show_type):
+    $ map_building = None if building_manager is None else building_manager.get_building(building_key)
+    if map_building is not None:
+        if display == building_key or display == "x" or building_key in display or (isinstance(display, dict) and building_key in display.keys()):
+            if isinstance(display, dict):
+                $ show_type = display[building_key]
+            $ state = "idle" if show_type == "normal" else show_type
+            $ image_text = find_loadable_image(map_building.get_image(state))
+            if not image_text and state != "idle":
+                $ image_text = find_loadable_image(map_building.get_image("idle"))
+            if image_text:
+                add image_text:
+                    xpos map_building.x_pos ypos map_building.y_pos
+
+screen show_rectangle(xpos, ypos, width, height):
+    frame:
+        area(xpos, ypos, width, height)
+
+
+screen show_building_buttons (building, *additions, show_type = "normal", frames = []):
+    # """
+    # Shows a mockup map of the school with sprites from BuildingManager.
+
+    # Closed buildings are still drawn when highlighted — this is a display tour,
+    # not the interactive map (which skips closed buildings with no empty sprite).
+
+    # # Parameters:
+    # 1. building: str | List[str] | Dict[str, str]
+    #     - The building to highlight.
+    #     - If a list is passed, all buildings in the list will be highlighted.
+    #     - If a dictionary is passed, the keys are the buildings to highlight and the values are the show_type for each building.
+    #     - "x" highlights every registered building.
+    # 2. *additions: str
+    #     - Additional elements to show.
+    #     - "stats": Show the stats bar on the top right.
+    #     - "time": Show the time bar on the top right.
+    #     - "journal_idle" / "journal_hover": ignored; journal lives in the stats HUD.
+    # 3. show_type: str (default: "normal")
+    #     - Sprite state to show.
+    #     - "normal": idle sprite.
+    #     - "red": highlight sprite.
+    #     - "white": hover/focus sprite.
+    # 4. frames: List[Tuple[int, int, int, int]]
+    #     - A list of rectangles to show on the map.
+    #     - Each tuple is a rectangle with the format (xpos, ypos, width, height).
+    # """
+
+    add "school_map"
+
+    if building_manager is not None:
+        for map_building in building_manager.get_buildings():
+            use show_building_button(map_building.key, building, show_type)
+
+    for rect in frames:
+        use show_rectangle(*rect)
+
+    if "stats" in additions or "time" in additions:
+        use school_overview_stats(interactive=False)
+
+# endregion
+#######################
+
+init 1 python:
+    set_current_mod('base')
+    bath_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'bath'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    beach_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'beach'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    cafeteria_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'cafeteria'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    courtyard_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'courtyard'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    gym_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'gym'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    kiosk_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'kiosk'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    labs_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'labs'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    office_building_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'office_building'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    sb_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'school_building'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    sd_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'school_dormitory'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    sports_field_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'sports_field'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    staff_lodges_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'staff_lodges'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    swimming_pool_general_event.add_event(Event(EVENT_ALWAYS, "action_tutorial",
+        NOT(ProgressCondition('action_tutorial')),
+        ValueSelector('return_label', 'swimming_pool'),
+        NoHighlightOption(),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/action_tutorial/action_tutorial <step>.webp"),
+        override_location = "misc", thumbnail = "images/events/misc/action_tutorial/action_tutorial 0.webp"))
+
+    journal_events.add_event(Event(EVENT_BLOCKING, "journal_tutorial",
+        NOT(ProgressCondition('journal_tutorial')),
+        ValueSelector('return_label', 'start_journal.after_check'),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/journal_tutorial/journal_tutorial <step>.webp"),
+        thumbnail = "images/events/misc/journal_tutorial/journal_tutorial 0.webp"))
+
+    sandbox_check_events.add_event(Event(EVENT_BLOCKING, 'sandbox_tutorial',
+        ValueSelector('return_label', 'start_sandbox.after_check'),
+        TutorialCondition(),
+        EventSeenCondition(),
+        Pattern("main", "/images/events/misc/sandbox_tutorial/sandbox_tutorial <step>.webp"),
+        thumbnail = "images/events/misc/sandbox_tutorial/sandbox_tutorial 0.webp"))    
+
+    time_check_events.add_event(Event(EVENT_ALWAYS, "map_tutorial", 
+        NOT(ProgressCondition("map_tutorial")), 
+        FlagCondition("intro", exclusive = False),
+        TutorialCondition(),
+        EventSeenCondition(),
+        thumbnail = "images/events/misc/map_tutorial.webp"))
+
+######################
+# region LABEL ----- #
+######################
+
+label tutorial_menu ():
+
+    call show_image("images/events/intro/tutorial_event_1.webp") from _tutorial_menu_2
+    menu:
+        emiko "Do you have any questions?"
+
+        "Show me the campus":
+            call tutorial_map from tutorial_menu_1
+        "That's all":
+            return
+
+    jump tutorial_menu
+
+label tutorial_map ():
+    $ map_example = {
+        "school_building": "normal", 
+        "school_dormitory": "normal",
+        "gym": "normal",
+        "kiosk": "normal",
+        "courtyard": "normal",
+        "office_building": "normal",
+    }
+
+    show screen show_building_buttons(map_example) with dissolveM
+    emiko "This is the school campus. Quite big, isn't it?"
+
+    if any(not building_manager.is_open(key) for key in ("labs", "sports_field", "beach", "swimming_pool", "bath", "cafeteria", "staff_lodges")):
+        emiko "Unfortunately there are some buildings that have been taken out of service and became quite derelict."
+        emiko "Funny, these buildings are greyed out... just like in a game."
+
+    show screen show_building_buttons("school_building", show_type = "white") with dissolveM
+    emiko "This is the School Building. Here the students from age 18 to 22 attend their classes and clubs."
+
+    show screen show_building_buttons("school_dormitory", show_type = "white") with dissolveM
+    emiko "This is the School Dormitory, where those students live."
+
+    show screen show_building_buttons("labs", show_type = "white") with dissolveM
+    emiko "This is the Labs Building containing classrooms specialized for biology, chemistry etc."
+    if not building_manager.is_open("labs"):
+        emiko "This building is currently not in use and needs some renovation."
+
+    show screen show_building_buttons("sports_field", show_type = "white") with dissolveM
+    if building_manager.is_open("sports_field"):
+        emiko "This is the Sports Field. Here our students can work to improve their physical abilities."
+        emiko "I have to say, the students get way more charming when they are fit."
+    else:
+        emiko "This is, or rather was our Sports Field. Currently it's just a big overgrown field. Unusable for sport activities."
+
+    show screen show_building_buttons("beach", show_type = "white") with dissolveM
+    if building_manager.is_open("beach"):
+        emiko "This is the Beach. The perfect place to relax and have fun."
+    else:
+        emiko "This is our beach. Unfortunately the former headmaster closed it down to save some money on maintenance."
+
+    show screen show_building_buttons("gym", show_type = "white") with dissolveM
+    emiko "This is the Gym Hall. Sport classes take place here."
+    if not building_manager.is_open("sports_field"):
+        emiko "Normally those classes would switch between the gym and the field outside. But you've seen the state of that."
+    else:
+        emiko "Those classes switch between the gym and the field outside."
+    emiko "The weekly assemblies also take place in here every monday."
+
+    show screen show_building_buttons("swimming_pool", show_type = "white") with dissolveM
+    emiko "This is the our Swimming Pool. The best place to cool off on hot days. Especially because we don't really get winter in this part of the world."
+    if not building_manager.is_open("swimming_pool"):
+        emiko "But even this Facility couldn't survive the mishaps of the former Headmaster."
+        emiko "I hope you can bring this back into operation rather quick. I really enjoy going for a swim."
+
+    show screen show_building_buttons("bath", show_type = "white") with dissolveM
+    emiko "This is the public Onsen"
+    if not building_manager.is_open("bath"):
+        emiko "The former headmaster closed this building down to save some money."
+    else:
+        emiko "It's the perfect place to relax from the stress in the school. I love it here."
+
+    show screen show_building_buttons("cafeteria", show_type = "white") with dissolveM
+    emiko "The Cafeteria! The Place where the students get their food."
+    if not building_manager.is_open("cafeteria"):
+        emiko "Because this building is closed, unfortunately the students have to get their food from the kiosk next door."
+    else:
+        emiko "Here they get full meals, while for snacks they have to go to the Kiosk next door."
+
+    show screen show_building_buttons("kiosk", show_type = "white") with dissolveM
+    emiko "While I'm at it. This is the Kiosk. Here students get snacks and drinks and other cool stuff like magazines."
+
+    show screen show_building_buttons("courtyard", show_type = "white") with dissolveM
+    emiko "This large area is the courtyard. Here the students can relax and spend their free time on campus."
+    emiko "It's quite large, isn't it? It has to be with three schools on campus."
+
+    show screen show_building_buttons("staff_lodges", show_type = "white") with dissolveM
+    emiko "This is the Staff Lodges. Here the teachers and other staff members live."
+    if not building_manager.is_open("staff_lodges"):
+        emiko "But it's currently closed. The teachers have to find their own place to stay."    
+
+    show screen show_building_buttons("office_building", show_type = "white") with dissolveM
+    emiko "And last but not least! The building we're in right now. The Office Building."
+    emiko "Here is your office, from where you manage this school, your apartment, and the school council."
+
+    $ hide_all()
+
+    return
+
+label map_tutorial (**kwargs):
+    $ begin_event(**kwargs)
+
+    $ red_example = {
+        "school_building": "normal", 
+        "school_dormitory": "normal",
+        "labs": "normal",
+        "sports_field": "normal",  
+        "beach": "normal",
+        "staff_lodges": "normal", 
+        "gym": "normal",
+        "swimming_pool": "normal",
+        "cafeteria": "normal",
+        "bath": "normal",
+        "kiosk": "normal",
+        "courtyard": "red",
+        "office_building": "normal",
+    }
+
+    $ hide_all()
+
+    show screen show_building_buttons ('x', 'stats', 'time', 'journal_idle', show_type = "normal")
+    subtitles "Hello and welcome to the map tutorial."
+    subtitles "You are now probably seeing the map for the first time."
+    subtitles "This map is an overview over the entire school campus."
+    subtitles "The map consists of basically 3 parts."
+    subtitles "One part consists of all the locations you can visit on the campus. These locations are where the events and bulk of the gameplay happens."
+    show screen show_building_buttons ('x', 'stats', 'time', 'journal_idle', show_type = "white")
+    subtitles "These are all the buildings you can visit. A bit crowded I know but you'll figure it out eventually ;)"
+    show screen show_building_buttons (red_example, 'stats', 'time', 'journal_idle', show_type = "normal")
+    subtitles "If a location is marked red, it means that there is a 'special' or time/condition-locked event available."
+    show screen show_building_buttons ('x', 'stats', 'time', 'journal_idle', show_type = "normal", frames = [(1310, 0, 610, 48)])
+    subtitles "The second part is the data area. This area shows you the current stats of your school and the current time."
+    subtitles "The stats sit in a single row and also show how they changed during your last interaction."
+    subtitles "If a stat is marked {color=#ffa500}yellow{/color}, it means that stat is currently capped and you can't increase it further until you progress the school level."
+    subtitles "The stats are clickable and lead to the description for that stat in the journal."
+    subtitles "The arrow on the left edge of the bar collapses it. In the compact view only stats that just changed are shown."
+    show screen show_building_buttons ('x', 'stats', 'time', 'journal_idle', show_type = "normal", frames = [(1430, 45, 490, 48)])
+    subtitles "The time is rather self explanatory. You have years, 12 months with 28 days each."
+    subtitles "Additionally each day consists of 7 parts. Morning, Early Noon, Noon, Early Afternoon, Afternoon, Evening and Night."
+    subtitles "Tap the date to skip a day. Tap the time of day to skip one daytime."
+    show screen show_building_buttons ('x', 'stats', 'time', 'journal_idle', show_type = "normal", frames = [(1688, 86, 234, 55)])
+    subtitles "The third part is the journal. The button sits on the right half of the bar under the time."
+    subtitles "That's where you get all the information about your school, current situations and where you also manage everything fom rules to clubs and buildings."
+    subtitles "That's all for this tutorial. If you want to see me again, just look for me in the journal."
+
+    $ start_progress('map_tutorial')
+
+    $ end_event(END_MAP, **kwargs)
+
+label journal_tutorial (**kwargs):
+    $ begin_event(**kwargs)
+
+    $ image = convert_pattern("main", **kwargs)
+
+    $ image.show(0)
+    dev "Welcome. You just opened the Journal for the first time."
+    $ call_custom_menu_with_text("Or - if it's not your first time, do you whish to skip the journal tutorial?", character.dev, False,
+        MenuElement("no_skip_tutorial", "Don't skip tutorial", EventEffect("journal_tutorial.cont")),
+        MenuElement("skip_tutorial", "Let me in already!", EventEffect("journal_tutorial.skip")), 
+    **kwargs)
+    $ end_event(END_NONE, **kwargs)
+
+label .cont (**kwargs):
+    dev "This is the journal. Here you get all the necessary information you need to play the game."
+    dev "It also is your main tool to manage your school."
+    dev "So now let me show you everything."
+    dev "We start with the Overview Page. This is the main page of the journal and opens by default when you open your journal."
+    dev "If you are on another page you can simply click on the blue bookmark at the top left with the information symbol."
+    dev "Here you can see the current state of your school, your money, your level, your stats and your proficiency."
+    $ image.show(1)
+    dev "On the left side at the top you can see the current stats of your school."
+    dev "When clicking on a stat you'll see a detailed description of it on the right side of the journal."
+    dev "The journal is pretty much always structured like that. On the left side is an overview and on the right side a detailed view of your selection."
+    $ image.show(2)
+    dev "Now we see that you Money Stat is selected, so you have a detailed overview over your account on the right side."
+    dev "There is a short description and your income/costs are displayed."
+    dev "The other stats look similar. If you need information, on what influence those stats have and how to improve them, you can find it here."
+    $ image.show(3)
+    dev "On the left side in the overview at the bottom are your proficiencies displayed."
+    dev "These influence your teaching skills in the shown subjects and can give you a bonus on the stats when teaching a subject."
+    $ image.show(4)
+    dev "Now let's check out the bookmarks on the left."
+    dev "The red bookmark at the top left leads to the situation page."
+    $ image.show(5)
+    dev "Here you see all the developing and emerging situations."
+    dev "The Situation system is a bit more complex, so it deserves a more in-depth look."
+    dev "Situations are one of the main ways to progress trough the game."
+    $ image.show(6)
+    dev "They represent everything from conflicts between students to upcoming votes and other activities happening al around school."
+    dev "These teasers provide many clues to uncover the nature of the situation and where to look."
+    dev "Eventually some event may set of the situation and fully unveils it."
+    dev "In that case the game will display the situation at the top right corner on the Map-View for your convinience. ;)"
+    dev "A situation has 3 tabs at the top right so lets start with the first one."
+    $ image.show(7)
+    dev "The overview showcases several pieces of important information including an image representing the situation."
+    dev "You may click on it to see it at fullscreen"
+    $ image.show(8)
+    dev "Below that you will find a small descritiption outlining the situation."
+    $ image.show(9)
+    dev "Furthermore the core of every situation is depicted - the current situation balance."
+    dev "It represents how well the situation is being handled"
+    dev "Some situations can go into the negative - others base out at 0."
+    dev "Your job as Headmaster will be to manage these upcoming situations and reap the benefits - or deal with the consequences when failing to do so."
+    $ image.show(10)
+    dev "In order to influence a situations score you can take several different approaches or actions in the measures tab."
+    dev "Every measure has its own benefits/costs which are shown directly below"
+    $ image.show(11)
+    dev "Additionally there is a notes tab where the headmaster may put some exra thoughts on the situation."
+    $ image.show(12)
+    dev "Some situations can also fail - in that case you will have to deal with the fallout which can have varying impact, depending on the situation."
+    dev "Depending on the situation resolving it fully can also be quite the investment, full of events and naugthy fun, so make sure to stay on top of your surroundings and keep an eye on the top right ledger on the map overview."
+    $ image.show(13)
+    dev "Continuing to the next Bookmark on the left, we find the character overview."
+    $ image.show(14)
+    dev "Here you can look at the overview of all characters currently in game."
+    dev "You may read their descriptions or simply enjoy the view ;)"
+    $ image.show(15)
+    dev "Now let's move to the next bookmark. This one leads you to the inventory"
+    dev "Right now your pockets are empty but I suspect sooner or later it will store all the important goodies!"
+    $ image.show(16)
+    dev "Skipping right over the Red bookmark (It is unused for now.) we find ourselves at the last bookmark on this side of your journal."
+    $ image.show(17)
+    dev "Eventually you will want to change how the school runs and perhaps also introduce a few new clubs or buildings to the school."
+    dev "Here, in the unlockables section you manage those. Careful, not all unlockables are visible from the beginning. Some only show up once you fulfilled certain conditions."
+    $ image.show(18)
+    dev "Now here again we have an overview on the left side."
+    dev "And a more detailed description on the right."
+    $ image.show(19)
+    dev "But first on the left, we have two lists. One for the unlockables still incomplete and one for the stuff you have already unlocked."
+    dev "For a better overview you can hide or expand both lists by clicking on the respective section to 'hide/show' them."
+    $ image.show(20)
+    dev "Now in the detailed view we have 4 main components."
+    $ image.show(21)
+    dev "Firstly, there is an image showing a preview, example or a visual representation of the thing you whish to unlock."
+    dev "You can also click on the image to get a fullscreen variant of it."
+    $ image.show(22)
+    dev "The Pictograms. This is a set of actions that may be needed to unlock the respective unlockable."
+    $ image.show(23)
+    dev "They may also provide information as to what the passing of this unlockable will do."
+    $ image.show(24)
+    dev "Then the description. Here you get a short summary of the unlockable."
+    dev "Potential costs or benefits may also be displayed here."
+    $ image.show(25)
+    dev "And the last component is the 'Start Introdcing'-Button. This one starts the associated situation to unlock your Unlockable."
+    $ image.show(26)
+    dev "When clicked the associated situation starts and the button changes to 'View situation' which will then bring you directly to the journal page for that situation."
+    dev "You may also notice the situation appearing in your overview in the top right"
+    dev "Importantly you will find certain Unlockables, such as rules, require a vote to pass. In that case the higher the siutation score is the more likely the situation is to {color=#00a000}pass.{/color}"
+    dev "If a vote {color=#a00000}fails{/color} you may suffer other consequences in addition to having to reschedule the vote, so be mindful when to start introducing new things to the school."
+    dev "From here it becomes your job to fulfill the situation and built your perfect institution of learning and adolescence - so good luck!"
+    $ image.show(27)
+    dev "Now let's move to the bookmarks on the right side. At the top we have the credits page."
+    dev "There, all my beloved patreons are listed and credited for their contribution to this project."
+    $ image.show(28)
+    dev "Below it we have the Replay-Bookmark."
+    $ image.show(29)
+    dev "Here is the full replay gallery of all the events you ever saw in the game. Either in this savegame or in others."
+    dev "Again, on the left you have the overview. First you select a location and then the event."
+    dev "On the right you'll again see a detailed view of the event."
+    dev "Now this probably also needs a bit more of explanation. The replay gallery is a bit special."
+    dev "The problem is, most events are highly variable and differ between two types. The normal one and the composite one."
+    dev "Additionally, almost all events change themselves depending on multiple variables like level of the school, stats or just random values that are rolled when playing the event."
+    dev "So the replay gallery tracks all of those values and also your decisions made in the event, to allow you to only replay the events with the variables you already saw."
+    $ image.show(30)
+    dev "The first example is a normal event. Those are rather straight forward. You select what values you want."
+    $ image.show(31)
+    dev "Press 'Start Replay'"
+    $ image.show(32)
+    dev "Careful, the values can change depending on the values you selected, so it is recommendable to work your way from left to right because the values are always influenced by their left neighbour."
+    $ image.show(33)
+    dev "Now the composite events get a bit more complex."
+    dev "Composite Events are events that are randomly put together from multiple smaller events."
+    dev "The Composite Event therefore defines a step-by-step order and each step has a set of small event fragments from which one is chosen to be used."
+    dev "Those events allow longer events that can also be repeated without being always identical."
+    $ image.show(34)
+    dev "Now to configure the replay of a Composite Event you get an extra tab called 'Fragments'. Here it's right next to 'Values'."
+    $ image.show(35)
+    dev "When clicking on it, you'll get to the order of what fragments will be played."
+    $ image.show(36)
+    dev "By clicking on one of the fragments, the overview on the left page will be extended to show all the fragments that can be used for that step in the Composite Event."
+    dev "If the Composite Event has values to select, then those can influence the fragments that are available."
+    dev "Now we see 'Silent Work and Help' is selected. That one is rather boring so let's change it to 'Math Exercises'."
+    $ image.show(37)
+    dev "Much better. Ah see, the fragments can also have a value selection."
+    $ image.show(38)
+    dev "Now that we finished the configuration, we can start the replay. For that we first need to head back to the main event."
+    dev "For that we either click on 'Return to Main Event' at the bottom right or on the Event name at the top left."
+    $ image.show(39)
+    dev "Now press 'Start Replay' and enjoy your math lessons."
+    dev "After you finished the replay, which can be ended at all times either in the quickbar at the bottom of the screen or in the game menu when pressing escape, you'll return back on this page in the journal."
+    $ image.show(40)
+    dev "And after you're finished with everything in the journal, you can either press 'Escape' or click on the bottom right bookmark to close the journal."
+    dev "That was all about the journal. Sorry if that was a bit long. There are just soooo many informations in the journal."
+    dev "So if you need to see this tutorial again, just replay me in the gallery. :)"
+    dev "See you later!"
+
+    $ start_progress('journal_tutorial')
+
+    $ end_event(END_CUSTOM, **kwargs)
+
+    call start_journal.after_check() from _call_start_journal_after_check
+
+label .skip (**kwargs):
+    dev "Alright, have fun! ;)"
+    
+    $ start_progress('journal_tutorial')
+
+    $ end_event(END_CUSTOM, **kwargs)
+
+    call start_journal.after_check() from _call_start_journal_after_check_skip
+
+label action_tutorial (**kwargs):
+    $ begin_event(**kwargs)
+
+    $ return_label = get_kwargs('return_label', 'map_entry', **kwargs)
+
+    $ image = convert_pattern("main", **kwargs)
+
+    $ image.show(0)
+    dev "Hello and welcome to yet another tutorial."
+    dev "This time we talk about the activity selection."
+    dev "Each time you enter a location, you'll get an overview over the available activities."
+    dev "Those activities are the events you can play in the location at the current time under the current circumstances."
+    dev "Meaning that some events are only available at certain times or when certain conditions are met."
+    dev "After you select an activity, you'll play through a random event that is based on the selected activity."
+    dev "When you're playing on Desktop and didn't deactivate the setting, you can also navigate through this menu via the keyboard."
+    dev "The corresponding keys are displayed inside the brackets next to the activity name."
+
+    dev "Sometimes activities are marked red. This means that there is some kind of a special event available."
+    dev "Those events are usually time-locked or condition-locked and are often only available for a limited time."
+
+    $ image.show(1)
+    dev "Maybe you noticed the eye symbol in the top left corner of the screen."
+    dev "This is a special extra for you peeps. Currently it's always usable but will be locked behind an item in the future."
+    dev "This button is visible in all activity selection menus and in some events."
+
+    dev "That's all from me again."
+    dev "If you need my help again, you can replay this tutorial in the replay gallery."
+    dev "Bye."
+
+    $ start_progress('action_tutorial')
+
+    $ end_event(END_CUSTOM, **kwargs)
+
+label sandbox_tutorial (**kwargs):
+    $ begin_event(**kwargs)
+
+    $ return_label = get_kwargs('return_label', 'map_entry', **kwargs)
+
+    $ image = convert_pattern("main", **kwargs)
+
+    $ image.show(0)
+    dev "Hey hey. It's me again."
+    dev "This time I want to introduce to you the Movie Sandbox."
+    dev "The Movie Sandbox allows you to watch this event however you want."
+    dev "You decide the location, the position, the clothing and the camera angle."
+    dev "The usage is quite simple. All the buttons you need are those 5 at the right side of the screen."
+    dev "Maybe also the Hide-Button in the quick menu at the bottom :D"
+    dev "So let's start with the buttons."
+
+    $ image.show(1)
+    dev "The first button allows you to change the clothing of the character."
+    dev "Some clothing is locked behind certain conditions and some are only available in certain locations."
+    dev "But as long as the button is visible, you can change the clothing."
+
+    $ image.show(2)
+    dev "The second button allows you to change the position of the character."
+
+    $ image.show(3)
+    dev "The third button allows you to change the location."
+
+    $ image.show(4)
+    dev "And the fourth one switches between all available camera angles."
+
+    dev "If any of these buttons are not visible, it means that there is no option to change to in the current configuration."
+
+    $ image.show(5)
+    dev "The last button in the bottom right corner ends the sandbox mode and returns you to the map."
+
+    dev "That's pretty much everything. If you have any questions, just replay this tutorial in the replay gallery."
+    dev "Then lot's of fun with the sandbox ;) Bye."
+
+    $ start_progress('sandbox_tutorial')
+
+    $ end_event(END_CUSTOM, **kwargs)
+
+# endregion
+######################

@@ -1,0 +1,27 @@
+---
+description: Event system — Event/EventFragment/EventComposite/EventSelect, storages, priorities, scene labels (begin_event/end_event), patterns, decision menus. Read wiki/Events.md before writing or changing events.
+globs: game/scripts/event.rpy,game/scripts/events/**/*.rpy,game/scripts/menu.rpy,game/scripts/gallery.rpy,game/scripts/buildings/**/*.rpy
+alwaysApply: false
+---
+
+# Events
+
+Canonical guide: **`wiki/Events.md`**. Read it (at least Quick start + the section you need) before adding, wiring, or changing events.
+
+## Related wiki
+
+- Conditions: `wiki/Conditions.md`
+- Selectors: `wiki/Selectors.md`
+- Options: `wiki/Options.md`
+- Images / `Pattern`: `wiki/Images.md`
+- Effects after a scene: `wiki/Effects.md`
+- School level tone (dress, talk, behaviour): `wiki/School-Levels.md`
+
+## Code
+
+- `game/scripts/event.rpy` — classes, storages, `begin_event` / `end_event`
+- `game/scripts/menu.rpy` — decision menus
+- `game/scripts/gallery.rpy` — `get_value`, replay
+- `game/scripts/images.rpy` — `Pattern`, `Image_Series`
+- `game/scripts/events/*.rpy` — scene labels
+- `game/scripts/buildings/*.rpy` — location pools

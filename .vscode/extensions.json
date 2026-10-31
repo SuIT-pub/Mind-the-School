@@ -1,0 +1,8 @@
+{
+  "recommendations": [],
+  "unwantedRecommendations": [
+    "LuqueDaniel.languague-renpy",
+    "renpy.language-renpy",
+    "suit-ji.renpy-intellisense"
+  ]
+}

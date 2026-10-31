@@ -1,0 +1,68 @@
+game/images/
+game/videos/
+game/saves/
+wiki/.wiki-repo/
+game/mods/*
+!game/mods/CheatMod
+!game/mods/IncestContent
+game/cache/
+**.rpy.bak
+**.bak
+log.txt
+game/cache/screens.rpyb
+game/cache/bytecode-39.rpyb
+.vscode/settings.json
+Mind your School.docx
+Plans.xlsm
+Members/Members_*.csv
+Members/alias.csv
+Members/blacklist.txt
+game/scripts/test.py
+Test/**
+log.txt
+Image Converter/test/**
+Image Converter/Image Diff/**
+errors.txt
+traceback.txt
+**/images/
+**/images/**
+docs/
+docs/**
+
+# Ren'Py Debug bridge (auto-injected)
+game/_renpy_debug/
+
+# Python bytecode (mcp-server tooling etc.) — does NOT match Ren'Py .rpyc
+__pycache__/
+*.pyc
+
+# Personal / scratch data
+openwebui-*.json
+lint_out.txt
+diff_with_oval.png
+VisualStudioCodeInsider.edit.py
+StudioNeo Save.ahk
+
+assets.zip
+assets.zip.part
+.temp_assets/
+game/images.old/
+game/.asset-version
+
+wiki/characters/**/*.png
+
+.env
+
+# Python virtual environments
+.venv/
+venv/
+*.py[cod]
+# Journal asset generator: downloaded CC0 textures, icon font, 2x masters
+tools/journal_assets/.cache/
+
+# Android signing keys: never commit (Ren'Py reads them from the project root)
+*.keystore
+
+# Upload by-product (tools/upload_assets.py); the live version lives in R2's version.json
+/version.json
+news_preview/

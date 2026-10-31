@@ -1,0 +1,21 @@
+---
+description: Conditions system — gating (AND/OR/NOT, TimeCondition, ProgressCondition, LevelCondition, catalog). Read wiki/Conditions.md before adding or combining conditions.
+globs: game/scripts/conditions.rpy
+alwaysApply: false
+---
+
+# Conditions
+
+Canonical guide: **`wiki/Conditions.md`**. Read it before writing, combining, or explaining conditions. Do not guess constructor args from memory.
+
+## Related wiki
+
+- Options that attach to conditions: `wiki/Options.md`
+- Selectors some conditions accept as `value`: `wiki/Selectors.md`
+- Effects (what happens after a gate passes): `wiki/Effects.md`
+- What `LevelCondition` on `"school"` *means* in play: `wiki/School-Levels.md`
+
+## Code
+
+- `game/scripts/conditions.rpy` — all condition classes + `ConditionStorage`
+- `game/scripts/option.rpy` — `Option` / `OptionSet`
