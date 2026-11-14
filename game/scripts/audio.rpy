@@ -602,7 +602,8 @@ init -5 python:
             self.data = None
 
     _audio_snapshot = _AudioSnapshot()
-    _SNAPSHOT_CHANNELS = ("music", "ambience_a", "ambience_b")
+    # the scene voice channels (voices.rpy) are queues too, so they would be cut
+    _SNAPSHOT_CHANNELS = ("music", "ambience_a", "ambience_b", "scene_voice_1", "scene_voice_2", "scene_voice_3")
 
     # kept on the engine module, so a script reload wraps the engine's
     # function again instead of wrapping the previous wrapper
@@ -638,7 +639,8 @@ init -5 python:
         for name in _SNAPSHOT_CHANNELS:
             ctx = renpy.audio.audio.get_channel(name).context
             contexts[name] = (ctx.last_changed, list(ctx.last_filenames), ctx.last_tight, ctx.last_relative_volume)
-        _audio_snapshot.data = (dict(music_state, order = list(music_state["order"])), dict(ambience_state), contexts)
+        voices = {key: dict(entry) for key, entry in voice_state.items()}
+        _audio_snapshot.data = (dict(music_state, order = list(music_state["order"])), dict(ambience_state), voices, contexts)
 
     def restore_audio_after_rollback():
         # The rollback replays every statement since the last interaction. On
@@ -648,12 +650,16 @@ init -5 python:
         # Putting the pre-rollback state back first makes the replay a no-op.
         if _audio_snapshot.data is None:
             return
-        music, ambience, contexts = _audio_snapshot.data
+        music, ambience, voices, contexts = _audio_snapshot.data
         _audio_snapshot.data = None
         music_state.clear()
         music_state.update(music)
         ambience_state.clear()
         ambience_state.update(ambience)
+        # the replay re-runs start_voice; with the state put back it finds its
+        # voice already running and leaves the channel alone
+        voice_state.clear()
+        voice_state.update(voices)
         for name, (changed, filenames, tight, relative_volume) in contexts.items():
             ctx = renpy.audio.audio.get_channel(name).context
             ctx.last_changed = changed

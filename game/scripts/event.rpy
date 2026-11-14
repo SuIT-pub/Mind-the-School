@@ -2195,6 +2195,9 @@ init -3 python:
         # effects stop so nothing from the location bleeds into the scene; the
         # room tone stays under it, ducked
         renpy.sound.stop(fadeout = 1.0)
+        # a voice left over from a scene that ended some unusual way; a scene
+        # continuing in a fragment or decision starts its voices again itself
+        stop_voice(fadeout = 0.5)
 
         event_name = get_kwargs("event_name", "", **kwargs)
         in_replay = get_kwargs("in_replay", False, **kwargs)
@@ -2276,6 +2279,10 @@ init -3 python:
         frag_parent = get_kwargs("frag_parent", None, **kwargs)
 
         unload_paperdoll_manager()
+
+        # every way out of a scene (next fragment, replay, cheat menu, map)
+        # passes here, so no voice outlives its scene
+        stop_voice()
 
         if len(frags) > 0 and frag_index + 1 < len(frags):
             kwargs["frag_index"] = frag_index + 1

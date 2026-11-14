@@ -58,6 +58,14 @@ class PickTests(unittest.TestCase):
         self.assertTrue(all(0.8 <= pick_gap("heavy", rng) <= 3.0 for _ in range(500)))
         self.assertTrue(all(2.5 <= pick_gap("whatever", rng) <= 6.0 for _ in range(50)))
 
+    def test_oral_gaps_are_short(self):
+        # oral is one continuous act: seconds of silence read as drop-outs
+        rng = random.Random(5)
+        self.assertTrue(all(0.3 <= pick_gap("soft", rng, "oral") <= 1.2 for _ in range(500)))
+        self.assertTrue(all(0.1 <= pick_gap("heavy", rng, "oral") <= 0.6 for _ in range(500)))
+        self.assertTrue(all(2.5 <= pick_gap("soft", rng, "moan") <= 6.0 for _ in range(500)))
+        self.assertTrue(all(2.5 <= pick_gap("soft", rng, "unknownkind") <= 6.0 for _ in range(50)))
+
     def test_volume_never_above_one(self):
         rng = random.Random(4)
         volumes = [pick_relative_volume(rng) for _ in range(500)]

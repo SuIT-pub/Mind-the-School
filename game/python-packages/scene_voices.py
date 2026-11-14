@@ -15,6 +15,10 @@ _VOICE_PATH = re.compile(r"(?:^|/)audio/voice/([a-z0-9_]+)/([a-z]+(?:-[a-z]+)?)-
 # Seconds of silence between two clips of a running set. Starting values,
 # tuned by ear; unknown intensities get the calmer range.
 GAP_RANGES = {"soft": (2.5, 6.0), "heavy": (0.8, 3.0)}
+# Kinds whose sound doesn't stop between clips get their own ranges: oral is
+# one continuous act, and seconds of silence in it read as drop-outs
+# (LO, 2026-11-14). Any other kind uses GAP_RANGES.
+KIND_GAP_RANGES = {"oral": {"soft": (0.3, 1.2), "heavy": (0.1, 0.6)}}
 
 # Each clip plays 0 to -4 dB under its mastered level, so a clip heard twice
 # doesn't sound identical; never louder than mastered.
@@ -70,8 +74,9 @@ class ShuffleBag:
         return self._last
 
 
-def pick_gap(intensity: str, rng) -> float:
-    low, high = GAP_RANGES.get(intensity, GAP_RANGES["soft"])
+def pick_gap(intensity: str, rng, kind: Optional[str] = None) -> float:
+    ranges = KIND_GAP_RANGES.get(kind, GAP_RANGES)
+    low, high = ranges.get(intensity, ranges.get("soft", GAP_RANGES["soft"]))
     return rng.uniform(low, high)
 
 
