@@ -2709,7 +2709,12 @@ label start_sandbox (**kwargs):
     #     - The preset for the movie name. It should contain the following placeholders: <location>, <position>, <clothing>, <variant>.
     # 5. character: Character
     #     - The character that is involved in the act.
-    # 6. kwargs: Dict[str, Any]
+    # 6. voice_person: Person (optional)
+    #     - Who is heard in the sandbox; without it the sandbox stays silent.
+    # 7. voice_map: Dict[str, Optional[Tuple[str, str]]] (optional)
+    #     - position -> (kind, intensity) or None for silence; positions left
+    #       out use SANDBOX_VOICE_DEFAULTS. "cum" plays her climax.
+    # 8. kwargs: Dict[str, Any]
     #     - Additional keyword arguments.
     # """
 
@@ -2771,7 +2776,18 @@ label .start (**kwargs):
 
     $ movie = movie_preset.replace('<location>', location).replace('<position>', position).replace('<clothing>', clothing).replace('<variant>', str(variant))
 
+    # voice_person is heard per position (voice_map, else SANDBOX_VOICE_DEFAULTS)
+    $ voice_person = get_kwargs('voice_person', None, **kwargs)
+    if voice_person is not None:
+        $ sandbox_voice = sandbox_voice_for(position, get_kwargs('voice_map', None, **kwargs))
+        if sandbox_voice is None:
+            $ stop_voice(voice_person, fadeout = 0.5)
+        else:
+            $ start_voice(voice_person, *sandbox_voice)
+
     if is_cumming:
+        if voice_person is not None:
+            $ play_voice(voice_person, "climax")
         $ idle_movie = movie.replace('cum_idle', 'cum')
         $ idle_file = file.replace('cum', 'cum_idle').replace('<variant>', str(variant))
         $ hide_all()

@@ -989,9 +989,13 @@ init -6 python:
             - The variable begin_event binds this person to, so scenes can write `aona "..."`
             - None uses the part of the name before the first "_" (`aona_komuro` -> `aona`)
             - "" keeps the person unbound (placeholders, persons nobody speaks as)
+        12. voice: Union[str, Tuple[str, str]] (default None)
+            - The scene voice profile (folder in audio/voice/), or (primary, alternate)
+            - The alternate is used when another voice in the scene already has the primary
+            - None keeps the person silent in scenes (the Headmaster); see wiki/Audio.md
         """
 
-        def __init__(self, name: str, first_name: str, last_name: str, char: Char, description: List[Union[str, Tuple[str, Condition]]], portraits: Dict[str, Union[str, Tuple[str, Condition]]] = {}, paperdollOverrides: List[PaperdollOverride] = [], thumbnail = "", paperdollPresets = None, paperdollDefaults = None, styleOverrides: Dict[str, Any] = None, keywords: List[Union[str, Tuple[str, Condition]]] = None, relations: Dict[str, List[str]] = None, speaker: str = None):
+        def __init__(self, name: str, first_name: str, last_name: str, char: Char, description: List[Union[str, Tuple[str, Condition]]], portraits: Dict[str, Union[str, Tuple[str, Condition]]] = {}, paperdollOverrides: List[PaperdollOverride] = [], thumbnail = "", paperdollPresets = None, paperdollDefaults = None, styleOverrides: Dict[str, Any] = None, keywords: List[Union[str, Tuple[str, Condition]]] = None, relations: Dict[str, List[str]] = None, speaker: str = None, voice: Union[str, Tuple[str, str]] = None):
             self.name = name
             self.first_name = first_name
             self.last_name = last_name
@@ -1020,6 +1024,7 @@ init -6 python:
             # is still filled in from RELATION_INVERSES.
             self.relations = {relation: list(people) for relation, people in (relations or {}).items()}
             self.speaker = speaker
+            self.voice = voice
 
         @classmethod
         def __class_getitem__(cls, key):
@@ -1060,6 +1065,8 @@ init -6 python:
                 self.relations = {}
             if not hasattr(self, 'speaker'):
                 self.speaker = None
+            if not hasattr(self, 'voice'):
+                self.voice = None
 
             if data != None:
                 self.name = data.name
@@ -1077,6 +1084,7 @@ init -6 python:
                 self.keywords = list(getattr(data, 'keywords', None) or [])
                 self.relations = {relation: list(people) for relation, people in (getattr(data, 'relations', None) or {}).items()}
                 self.speaker = getattr(data, 'speaker', None)
+                self.voice = getattr(data, 'voice', None)
 
         def get_name(self) -> str:
             return self.name

@@ -10,7 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "game" /
 
 from scene_voices import (  # noqa: E402
     ShuffleBag, build_registry, choose_profile, parse_voice_path, pick_gap,
-    pick_relative_volume, reconcile_actions, set_name,
+    pick_relative_volume, reconcile_actions, sandbox_voice_for, set_name,
 )
 
 
@@ -80,6 +80,23 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(choose_profile(("soft", "breathy"), []), ("soft", False))
         self.assertEqual(choose_profile(("soft", "breathy"), ["soft"]), ("breathy", False))
         self.assertEqual(choose_profile(("soft", "breathy"), ["soft", "breathy"]), ("soft", True))
+
+
+class SandboxTests(unittest.TestCase):
+    def test_defaults(self):
+        self.assertIsNone(sandbox_voice_for("handjob", None))
+        self.assertEqual(sandbox_voice_for("blowjob", None), ("oral", "heavy"))
+        for position in ("missionary", "doggy", "cowgirl"):
+            self.assertEqual(sandbox_voice_for(position, None), ("moan", "heavy"))
+
+    def test_unknown_position_is_silent(self):
+        self.assertIsNone(sandbox_voice_for("reverse_cowgirl", None))
+
+    def test_map_overrides_defaults(self):
+        voice_map = {"handjob": ("moan", "soft"), "blowjob": None}
+        self.assertEqual(sandbox_voice_for("handjob", voice_map), ("moan", "soft"))
+        self.assertIsNone(sandbox_voice_for("blowjob", voice_map))
+        self.assertEqual(sandbox_voice_for("doggy", voice_map), ("moan", "heavy"))
 
 
 class ReconcileTests(unittest.TestCase):

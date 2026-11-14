@@ -460,8 +460,20 @@ init -2 python:
             renpy.call("show_ready_image", "/images/misc/misc_black_background.webp", display_type)   
             return
         
-        def show_video(self, step: int, pause = False, variant = -1) -> str:
+        def show_video(self, step: int, pause = False, variant = -1, voice = None) -> str:
+            """
+            Shows a video step. `voice` changes who is heard with it, right
+            before the video starts (wiki/Audio.md, "Scene voices"):
+            `(person, kind, intensity)` starts or switches that voice,
+            `(person, None)` stops it. Without `voice` a running voice goes on.
+            """
             self.update()
+
+            if voice is not None:
+                if voice[1] is None:
+                    stop_voice(voice[0])
+                else:
+                    start_voice(*voice)
 
             if step < self._step_start or step >= len(self.steps) + self._step_start:
                 log(f"Step {step} for {self._image_paths[0]} is out of range! (Min: {self._step_start}, Max: {len(self.steps) - 1 + self._step_start}))", log_type="error", category="image")

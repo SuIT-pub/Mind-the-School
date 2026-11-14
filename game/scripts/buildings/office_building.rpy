@@ -756,6 +756,7 @@ label office_call_secretary_naughty_sandbox (**kwargs):
         file_preset = "images/events/office/office_call_secretary_naughty_sandbox/sandbox/<location>_<position>_<clothing>_<variant>.webm",
         movie_preset = "anim_osn_<location>_<position>_<clothing>_<variant>",
         character = character.secretary,
+        voice_person = emiko,
     **kwargs) from _call_start_sandbox
 
 # endregion

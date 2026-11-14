@@ -13,7 +13,8 @@ init -5 python:
     import random as _voice_random
     import time as _voice_clock
     from scene_voices import (ShuffleBag, build_registry, choose_profile, pick_gap,
-        pick_relative_volume, reconcile_actions, set_name)
+        pick_relative_volume, reconcile_actions, sandbox_voice_for, set_name,
+        SANDBOX_VOICE_DEFAULTS)
 
     # Not Ren'Py's "voice" channel: that one stops on every dialogue line.
     # These only share its mixer, so the Voices slider covers them.

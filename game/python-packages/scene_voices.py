@@ -118,3 +118,24 @@ def reconcile_actions(wanted: Dict[str, str], playing: Dict[str, str], idle: Col
         rebuild = sorted(channel for channel, signature in wanted.items()
                          if channel in idle or playing.get(channel) != signature)
     return stop, rebuild
+
+
+# What the office sandbox (and any other sandbox) sounds like per position
+# when its call passes no voice_map of its own. A handjob leaves her mouth
+# free but gives her little to react to, so it stays quiet.
+SANDBOX_VOICE_DEFAULTS = {
+    "handjob": None,
+    "blowjob": ("oral", "heavy"),
+    "missionary": ("moan", "heavy"),
+    "doggy": ("moan", "heavy"),
+    "cowgirl": ("moan", "heavy"),
+}
+
+
+def sandbox_voice_for(position: str, voice_map: Optional[Dict[str, Optional[Tuple[str, str]]]]) -> Optional[Tuple[str, str]]:
+    """(kind, intensity) for a sandbox position, or None for silence. The
+    sandbox call's voice_map wins; positions it leaves out fall back to the
+    defaults; a position nobody knows stays silent."""
+    if voice_map is not None and position in voice_map:
+        return voice_map[position]
+    return SANDBOX_VOICE_DEFAULTS.get(position)
