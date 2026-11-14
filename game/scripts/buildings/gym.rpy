@@ -162,15 +162,21 @@ label gym_event_1 (**kwargs):
         aona "Im making my hair right now, how about a quick pre-workout before class starts? We got a few minutes for that."
         $ image.show(2)
         headmaster "For a girl as pretty as you? Of course I do!"
-        $ image.show_video(3, pause = True)
-        $ image.show_video(4, pause = True)
+        # video 3 is Aona alone; Elsie joins in 4 and gets louder from 5 on
+        $ image.show_video(3, pause = True, voice = (aona, "moan", "soft"))
+        $ start_voice(elsie, "moan", "soft")
+        $ image.show_video(4, pause = True, voice = (aona, "moan", "heavy"))
+        $ start_voice(elsie, "moan", "heavy")
         $ image.show_video(5, pause = True)
         $ image.show_video(6, pause = True)
         $ image.show_video(7, pause = True)
         $ image.show_video(8)
+        $ play_voice(aona, "climax")
         $ renpy.pause(5.33)
         $ image.show_video(9)
+        $ play_voice(elsie, "climax")
         $ renpy.pause(5.33)
+        $ stop_voice()
         $ image.show_video(10)
         aona "That was an amazing warmup, Mr. [headmaster_last_name]!"
         call change_stats_with_modifier(
@@ -180,12 +186,19 @@ label gym_event_1 (**kwargs):
         aona "Im making my hair right now, how about a quick pre-workout before class starts? We got a few minutes for that."
         $ image.show(2)
         headmaster "For a girl as pretty as you? Of course I do!"
-        $ image.show_video(3, pause = True)
-        $ image.show_video(4, pause = True)
+        $ start_voice(elsie, "moan", "soft")
+        $ image.show_video(3, pause = True, voice = (aona, "moan", "soft"))
+        $ start_voice(elsie, "moan", "heavy")
+        $ image.show_video(4, pause = True, voice = (aona, "moan", "heavy"))
         $ image.show_video(5, pause = True)
         $ image.show_video(6, pause = True)
         $ image.show_video(7)
-        $ renpy.pause(5.33)
+        # Aona comes first, Elsie a breath later
+        $ play_voice(aona, "climax")
+        $ renpy.pause(1.5)
+        $ play_voice(elsie, "climax")
+        $ renpy.pause(3.83)
+        $ stop_voice()
         $ image.show_video(8)
         aona "That was an amazing warmup, Mr. [headmaster_last_name]!"
         call change_stats_with_modifier(
@@ -195,11 +208,14 @@ label gym_event_1 (**kwargs):
         aona "Im making my hair right now, how about a quick snack before class starts? We got a few minutes for that."
         $ image.show(2)
         headmaster "For a girl as pretty as you? Of course I do!"
-        $ image.show_video(3, pause = True)
-        $ image.show_video(4)
+        $ start_voice(elsie, "oral", "soft")
+        $ image.show_video(3, pause = True, voice = (aona, "oral", "soft"))
+        $ start_voice(elsie, "oral", "heavy")
+        $ image.show_video(4, voice = (aona, "oral", "heavy"))
         $ renpy.pause(5.33)
         $ image.show_video(5)
         $ renpy.pause(1)
+        $ stop_voice()
         $ image.show_video(6)
         aona "Thanks for the snack, Mr. [headmaster_last_name]!"
         call change_stats_with_modifier(
