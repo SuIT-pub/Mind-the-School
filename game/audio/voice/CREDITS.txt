@@ -1,0 +1,21 @@
+Voices in Mind the School
+=========================
+
+Short one-shots (soft, heavy, climax, gasp) cut from longer takes, mixed to
+mono, resampled to 48 kHz, levelled and converted to Ogg Vorbis. The unedited
+downloads are kept outside the game folder, together with the script that cut
+them and a list of the second each file came from.
+
+bright/
+  MagicalMysticVA, "Female Moan Sound Effect" pack
+  Licence (author): "Sounds Can Be Used For Anything~! Personal & Commercial
+  Use Allowed~! [Credit is appreciated] MagicalMysticVA"
+  Changed: cut into short phrases, volume changed.
+
+soft/, husky/, breathy/
+  LecheryAmoreVA, "FREE VOICE PACK" - https://x.com/LecheryAmoreVA
+  soft = SUBMISSIVE takes, husky = DOMINANT takes, breathy = EXTRAS takes.
+  Licence: free to use with credit to @LecheryAmoreVA on X; commercial use
+  and editing allowed (confirmed by the author in the comments on the
+  download page).
+  Changed: cut into single moans, volume changed.
