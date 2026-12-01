@@ -2,22 +2,13 @@
   "schemaVersion": 1,
   "news": [
     {
-      "id": "175477106",
-      "title": "Private News 16.11.2026",
-      "url": "https://www.patreon.com/suitji/posts/private-news-16-175477106",
-      "publishedAt": "2026-11-16T09:55:26.000+00:00",
-      "isPublic": false,
-      "freeOnly": false,
-      "image": "175477106-32cf3d2d.webp"
-    },
-    {
-      "id": "174062228",
-      "title": "Public News 01.11.2026",
-      "url": "https://www.patreon.com/suitji/posts/public-news-01-174062228",
-      "publishedAt": "2026-11-01T14:40:16.000+00:00",
+      "id": "176827032",
+      "title": "No Public News Today.",
+      "url": "https://www.patreon.com/suitji/posts/no-public-news-176827032",
+      "publishedAt": "2026-12-01T08:00:15.000+00:00",
       "isPublic": true,
       "freeOnly": false,
-      "image": "174062228-94ba86e3.webp"
+      "image": "176827032-6652f289.webp"
     }
   ],
   "latest": []
