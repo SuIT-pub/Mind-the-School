@@ -11,5 +11,15 @@
       "image": "176827032-6652f289.webp"
     }
   ],
-  "latest": []
+  "latest": [
+    {
+      "id": "177050624",
+      "title": "Pose Browser Plugin",
+      "url": "https://www.patreon.com/suitji/posts/pose-browser-177050624",
+      "publishedAt": "2026-12-03T08:35:19.000+00:00",
+      "isPublic": true,
+      "freeOnly": false,
+      "image": "177050624-f173b267.webp"
+    }
+  ]
 }
