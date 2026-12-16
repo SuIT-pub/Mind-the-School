@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "news": [
     {
+      "id": "178417361",
+      "title": "Private News 16.12.2026",
+      "url": "https://www.patreon.com/suitji/posts/private-news-16-178417361",
+      "publishedAt": "2026-12-16T10:07:33.000+00:00",
+      "isPublic": false,
+      "freeOnly": false,
+      "image": "178417361-5e9bf646.webp"
+    },
+    {
       "id": "176827032",
       "title": "No Public News Today.",
       "url": "https://www.patreon.com/suitji/posts/no-public-news-176827032",
@@ -11,15 +20,5 @@
       "image": "176827032-6652f289.webp"
     }
   ],
-  "latest": [
-    {
-      "id": "177939968",
-      "title": "BustSquish 0.3.0 – soft-body breasts/butts/thihgs for HS2 Studio",
-      "url": "https://www.patreon.com/suitji/posts/bustsquish-0-3-0-177939968",
-      "publishedAt": "2026-12-11T14:51:56.000+00:00",
-      "isPublic": true,
-      "freeOnly": false,
-      "image": "177939968-6c52fc6c.webp"
-    }
-  ]
+  "latest": []
 }
