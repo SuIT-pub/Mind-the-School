@@ -97,15 +97,24 @@ label .stay (**kwargs):
         luna "Oh Mr. [headmaster_last_name], you're watching?"
         $ image.show(4)
         seraphina "Why not join us?"
-        $ image.show_video(5)
+        # the twins have different voices (Person voice=), and the alternate
+        # profile keeps them apart even if a mod gives them the same one
+        $ start_voice(luna, "moan", "soft")
+        $ image.show_video(5, voice = (seraphina, "moan", "soft"))
         seraphina "Ahh, you're so big!"
-        $ image.show_video(6, pause = True)
+        $ start_voice(luna, "moan", "heavy")
+        $ image.show_video(6, pause = True, voice = (seraphina, "moan", "heavy"))
         $ image.show_video(7, pause = True)
         $ image.show_video(8, pause = True)
         $ image.show_video(9, pause = True)
         $ image.show_video(10, pause = True)
         $ image.show_video(11)
-        $ renpy.pause(5.3333)
+        # Seraphina first, her sister a breath later
+        $ play_voice(seraphina, "climax")
+        $ renpy.pause(1.5)
+        $ play_voice(luna, "climax")
+        $ renpy.pause(3.8333)
+        $ stop_voice()
         $ image.show_video(12)
         luna "Mr. [headmaster_last_name], that was amazing!"
 
@@ -120,13 +129,17 @@ label .stay (**kwargs):
         luna "Why not make it fair and show us yours?"
         $ image.show_video(5)
         seraphina "Wow Mr. [headmaster_last_name], you're quite big!"
-        $ image.show_video(6)
+        $ image.show_video(6, voice = (luna, "oral", "soft"))
         seraphina "Hmm, you like that?"
-        $ image.show_video(7, pause = True)
+        # Luna keeps at him while Seraphina, on the floor, plays with herself
+        $ start_voice(seraphina, "moan", "soft")
+        $ image.show_video(7, pause = True, voice = (luna, "oral", "heavy"))
         $ image.show_video(8)
+        $ play_voice(seraphina, "climax")
         $ renpy.pause(7.61)
         $ image.show_video(9)
         $ renpy.pause(5.3333)
+        $ stop_voice()
         $ image.show_video(10, pause = True)
         luna "Thanks for the meal!"
 

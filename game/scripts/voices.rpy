@@ -43,13 +43,18 @@ init -5 python:
 
     class _VoiceRuntime(NoRollback):
         """What each channel was actually given. Not saved and not rolled
-        back: after a load it starts empty and _voice_tick rebuilds from
-        voice_state."""
+        back, but an init-time object, so it survives a load as it was: never
+        trust it over the channels themselves (the tick checks is_playing)."""
 
         def __init__(self):
             self.signatures = {}    # channel -> "profile/set" last queued
             self.bags = {}          # channel -> ShuffleBag
             self.touched = {}       # channel -> time of the last queue/stop
+            self.oneshots = {}      # person key -> channel of a lone one-shot
+            self.missing = set()    # signatures already logged as having no files
+            # set while un-hiding the UI replays the statements since the last
+            # click: a climax in there already played once
+            self.replaying = False
             self.last_tick = 0.0
 
     _voice_runtime = _VoiceRuntime()
@@ -85,7 +90,10 @@ init -5 python:
     def _voice_queue_pairs(channel: str, entry: dict, pairs: int):
         bag = _voice_runtime.bags[channel]
         for _ in range(pairs):
-            renpy.music.queue([bag.next()], channel = channel, clear_queue = False,
+            clip = bag.next()
+            if clip is None:
+                return
+            renpy.music.queue([clip], channel = channel, clear_queue = False,
                 relative_volume = pick_relative_volume(_voice_rng) * entry["volume"])
             renpy.music.queue(["<silence %.2f>" % pick_gap(entry["intensity"], _voice_rng, entry["kind"])],
                 channel = channel, clear_queue = False)
@@ -96,6 +104,13 @@ init -5 python:
         seconds of silence. Whatever the channel still plays fades on its own
         (the caller stopped it) before the queue starts."""
         signature = _voice_signature(entry)
+        if not _voice_clips(entry["profile"], set_name(entry["kind"], entry["intensity"])):
+            # a saved voice whose files are gone (a renamed set, a removed mod)
+            if signature not in _voice_runtime.missing:
+                _voice_runtime.missing.add(signature)
+                log("Voice '{}' has no files any more; it stays silent".format(signature),
+                    log_type = "warning", category = "audio")
+            return
         if _voice_runtime.signatures.get(channel) != signature or channel not in _voice_runtime.bags:
             _voice_runtime.bags[channel] = ShuffleBag(_voice_clips(entry["profile"], set_name(entry["kind"], entry["intensity"])), _voice_rng)
         _voice_runtime.signatures[channel] = signature
@@ -191,12 +206,18 @@ init -5 python:
 
         if person is None:
             voice_state.clear()
+            _voice_runtime.oneshots.clear()
             channels = VOICE_CHANNELS
         else:
-            entry = voice_state.pop(_voice_key(person), None)
-            if entry is None:
+            key = _voice_key(person)
+            entry = voice_state.pop(key, None)
+            channels = [entry["channel"]] if entry is not None else []
+            # a one-shot she played without a running set (stop right after a
+            # lone climax, e.g. when she passes out)
+            if key in _voice_runtime.oneshots:
+                channels.append(_voice_runtime.oneshots.pop(key))
+            if not channels:
                 return
-            channels = (entry["channel"],)
         for channel in channels:
             renpy.music.stop(channel = channel, fadeout = fadeout)
             _voice_runtime.signatures.pop(channel, None)
@@ -210,7 +231,7 @@ init -5 python:
         Nothing plays while the player skips.
         """
 
-        if person is None or _voice_skipping():
+        if person is None or _voice_skipping() or _voice_runtime.replaying:
             return
         key = _voice_key(person)
         profile = _voice_profile_for(person, key)
@@ -233,10 +254,14 @@ init -5 python:
         if entry is not None:
             _voice_start_queue(channel, entry, _voice_rng.uniform(*VOICE_ONESHOT_RESUME))
         else:
-            # a lone one-shot is no running set: the tick must not stop it
+            # a lone one-shot is no running set: the tick must not stop it,
+            # but stop_voice(person) must find it
             _voice_runtime.signatures.pop(channel, None)
+            _voice_runtime.oneshots[key] = channel
 
     def _voice_tick():
+        # the first interaction after an un-hide ends its replay
+        _voice_runtime.replaying = False
         now = _voice_clock.time()
         if now - _voice_runtime.last_tick < VOICE_TICK:
             return

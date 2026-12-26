@@ -384,18 +384,25 @@ label first_week_epilogue (**kwargs):
     emiko "Ahh you seem to like them as well."
     emiko "Let me help you out."
 
+    # 17 handjob: her hands are busy, she stays quiet
     scene anim_first_week_epilogue_17 with dissolveM
     pause
 
+    # 18 between her breasts
+    $ start_voice(emiko, "moan", "soft")
     scene anim_first_week_epilogue_18 with dissolveM
     pause
 
+    $ start_voice(emiko, "oral", "heavy")
     scene anim_first_week_epilogue_19 with dissolveM
     pause
 
+    # 20 his mouth on her
+    $ start_voice(emiko, "moan", "soft")
     scene anim_first_week_epilogue_20 with dissolveM
     pause
 
+    $ start_voice(emiko, "moan", "heavy")
     scene anim_first_week_epilogue_21 with dissolveM
     pause
 
@@ -405,13 +412,19 @@ label first_week_epilogue (**kwargs):
     scene anim_first_week_epilogue_23 with dissolveM
     pause
 
+    # her last climax stands alone: she passes out after it, so the moans
+    # must not pick up again behind it
+    $ stop_voice(emiko, fadeout = 0.2)
     scene anim_first_week_epilogue_24 with dissolveM
+    $ play_voice(emiko, "climax")
     pause
 
 
     # first week epilogue 24
     # floor hardcore
 
+    # she passes out
+    $ stop_voice(emiko)
     hide anim_first_week_epilogue_24
 
     $ image.show(25)

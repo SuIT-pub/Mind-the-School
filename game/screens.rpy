@@ -856,6 +856,7 @@ screen about():
             text _("Photo sound \"Deal\" by {a=https://freesound.org/people/egomassive/sounds/536784/}egomassive{/a}, from \"Card Flip\" by F4ngy, licensed under {a=https://creativecommons.org/licenses/by/3.0/}CC BY 3.0{/a} (volume changed).")
             text _("Level-up sound \"Tibetan Singing Bowl\" by {a=https://freesound.org/people/Valerie-Vivegnis/sounds/864397/}Valerie-Vivegnis{/a}, licensed under {a=https://creativecommons.org/licenses/by/4.0/}CC BY 4.0{/a} (first strike only, volume changed).")
             text _("Further interface sounds from {a=https://freesound.org/}Freesound{/a} (CC0).")
+            text _("Voices by {a=https://x.com/LecheryAmoreVA}LecheryAmoreVA{/a} (FREE VOICE PACK) and {a=https://freesound.org/people/magicalmysticva/}MagicalMysticVA{/a} (Female Moan Sound Effect pack), used with permission (cut into short phrases, volume changed).")
 
 
 style about_label is gui_label

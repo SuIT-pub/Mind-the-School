@@ -749,7 +749,9 @@ label new_daytime ():
 
 label map_entry():
 
-    # stop sound fadeout 1.0
+    # a scene left without end_event (a decision menu's Leave, an error
+    # path) must not take its voices onto the map; after end_event a no-op
+    $ stop_voice()
 
     jump map_overview
 

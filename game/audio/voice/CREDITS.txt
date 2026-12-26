@@ -1,10 +1,10 @@
 Voices in Mind the School
 =========================
 
-Short one-shots (soft, heavy, climax, gasp) cut from longer takes, mixed to
-mono, resampled to 48 kHz, levelled and converted to Ogg Vorbis. The unedited
-downloads are kept outside the game folder, together with the script that cut
-them and a list of the second each file came from.
+Short clips (moan-soft, moan-heavy, oral-soft, oral-heavy, climax, gasp) cut
+from longer takes, mixed to mono, levelled and converted to Ogg Vorbis. The
+unedited downloads are kept outside the game folder, together with the scripts
+that cut them and a list of the second each file came from.
 
 bright/
   MagicalMysticVA, "Female Moan Sound Effect" pack

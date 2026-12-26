@@ -651,6 +651,8 @@ init -5 python:
         if _audio_snapshot.data is None:
             return
         music, ambience, voices, contexts = _audio_snapshot.data
+        # the replay must not fire a climax or gasp a second time
+        _voice_runtime.replaying = True
         _audio_snapshot.data = None
         music_state.clear()
         music_state.update(music)

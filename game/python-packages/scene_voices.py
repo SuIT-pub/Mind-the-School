@@ -62,7 +62,9 @@ class ShuffleBag:
         self._round = []
         self._last = None
 
-    def next(self) -> str:
+    def next(self) -> Optional[str]:
+        if not self._items:
+            return None     # a set whose files are gone: nothing to play
         if not self._round:
             self._round = list(self._items)
             self._rng.shuffle(self._round)

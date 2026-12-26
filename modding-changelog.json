@@ -2,6 +2,15 @@
   "schemaVersion": 1,
   "entries": [
     {
+      "id": "scene-voices",
+      "date": "2026-11-14",
+      "version": "0.2.2",
+      "type": "added",
+      "title": "Scene voices: start_voice / stop_voice / play_voice, Person(voice=) and a folder-based voice registry",
+      "details": "Characters can now be heard in scenes, on three new channels on the `voice` mixer (the **Voices** slider is on: `config.has_voice = True`).\n\n• `start_voice(person, kind, intensity, volume=1.0)` starts or switches a voice; it runs across lines and videos until `stop_voice(person=None, fadeout=1.0)`, `end_event` or the next `begin_event` — a decision branch or fragment starts its own voices. `play_voice(person, oneshot)` plays a single sound (`climax`, `gasp`).\n• `Person(..., voice=\"soft\")` or `voice=(\"soft\", \"breathy\")` (primary, alternate). No `voice` = silent. Base profiles: `bright`, `soft`, `husky`, `breathy`.\n• `Image_Series.show_video(..., voice=(person, kind, intensity))` switches the voice with the video; `(person, None)` stops it.\n• `start_sandbox(..., voice_person=..., voice_map={position: (kind, intensity) or None})`; unmapped positions use `SANDBOX_VOICE_DEFAULTS`.\n• No registration call: every `audio/voice/<profile>/<kind>-<intensity>-NN.ogg` and `<oneshot>-NN.ogg` in the game or a mod folder is read at init, so a mod adds a profile by adding a folder or extends a set by adding numbered files.\n\nSaves gain `voice_state`; old saves load fine. The set names and levels are in the wiki.",
+      "wiki": "Audio#10-scene-voices"
+    },
+    {
       "id": "time-bookkeeping-hook",
       "date": "2026-11-12",
       "version": "0.2.2",

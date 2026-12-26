@@ -38,6 +38,9 @@ init python:
         ("Photo sound", "egomassive, F4ngy · CC BY 3.0", "https://freesound.org/people/egomassive/sounds/536784/"),
         ("Level-up bowl", "Valerie-Vivegnis · CC BY 4.0", "https://freesound.org/people/Valerie-Vivegnis/sounds/864397/"),
         ("Interface sounds", "Freesound · CC0", "https://freesound.org/"),
+        # per-profile packs and their terms: game/audio/voice/CREDITS.txt
+        ("Voices", "LecheryAmoreVA", "https://x.com/LecheryAmoreVA"),
+        ("Voices", "MagicalMysticVA", "https://freesound.org/people/magicalmysticva/"),
     ]
 
     # (what, credit, link) for everything the journal binder is built from

@@ -5,11 +5,12 @@
 > treat ambience, one-shot effects (`play_sound`), **music** (`MusicTrack`,
 > `register_map_music`, `register_music_pool`, `play_music`, `stop_music`) and the
 > player's sound settings, **interface sounds** (`register_ui_sound`,
-> `play_ui_sound`, `UISound`). Scene sound (rhythm/voice layers) is planned — see
-> [§10](#10-planned).
+> `play_ui_sound`, `UISound`) and **scene voices** (`start_voice`, `stop_voice`,
+> `play_voice`, `Person(voice=)` — [§10](#10-scene-voices)).
 >
 > **Status:** §1–§7 built 2026-10-20 (step 1), §8 music 2026-10-21 (step 2), §9 interface
-> sound hooks 2026-10-21 (step 3, files arriving one by one); §10 is planned.
+> sound hooks 2026-10-21 (step 3, files arriving one by one); §10 scene voices
+> 2026-11-14 (step 4).
 
 ---
 
@@ -43,10 +44,10 @@ Each mixer is one volume slider in the journal's settings page.
 | `sound` (Ren'Py default) | `sfx` ("Effects") | no | one-shots in scenes: doors, props — `play_sound` |
 | `ui` | `sfx` ("Effects") | no | interface sounds (§9). Own channel, so a page turn never cuts a scene's effect |
 | `music` (Ren'Py default) | `music` | no — the playlist advances itself (§8) | map tracks, the bed under scenes, mood pools, the main menu |
-| `scene_voice` (+ more scene channels) | `voice` ("Voices") | yes | *planned, step 4* — moans, breathing, cries in scenes. `config.has_voice` stays `False` until the first scene sound ships |
+| `scene_voice_1` … `scene_voice_3` | `voice` ("Voices") | no — a queue the voice tick tops up (§10) | moans, oral sounds, climax and gasp in scenes; one channel per voice heard at once |
 
 **Why scene voices don't use Ren'Py's `voice` channel:** that channel stops on every new
-dialogue line (it is built for voiced dialogue). A moan loop under a scene has to run
+dialogue line (it is built for voiced dialogue). A voice under a scene has to run
 across many lines, so it gets its own channels that only share the `voice` **mixer** —
 one slider, separate playback.
 
@@ -196,7 +197,7 @@ The journal's **Speed & sound** page shows:
 - **Ambience** — `Preference("mixer ambience volume")`
 - **Effects** — `Preference("sound volume")`
 - **Music** — `Preference("music volume")`
-- **Voices** — `Preference("voice volume")`, once `config.has_voice` is on (step 4).
+- **Voices** — `Preference("voice volume")` (`config.has_voice` is on since step 4).
   Kept separate from everything else on purpose: plenty of players want the room and the
   music but the moaning low or off
 - **Sound in background** — toggles `Preference("audio when unfocused")` and
@@ -333,10 +334,97 @@ with `volume`. Same licence rules as music: CC0, CC BY or CC BY-SA, never NC or 
 
 ---
 
-## 10. Planned
+## 10. Scene voices
 
-- **Scene sound** (step 4): `SceneSound(rhythm=..., voice=...)` on `show_video` steps,
-  voice profiles per character, on the `scene_*` channels and the `voice` mixer (§2).
+The girls are heard in sex scenes: a moan, a pause, another moan — sparse and
+irregular, never a loop. Ambience and the music bed fill the silence between.
+The game has no voice actors and a large cast, so voices are **shared profiles**
+(one performer's register each) assigned per character. The Headmaster makes no
+sound.
+
+### Profiles
+
+| Profile | Register | Source |
+|---|---|---|
+| `bright` | high, light, clear | MagicalMysticVA, "Female Moan Sound Effect" pack |
+| `soft` | middle, gentle, warm | LecheryAmoreVA, FREE VOICE PACK (submissive) |
+| `husky` | low, slightly rough, mature | LecheryAmoreVA (dominant) |
+| `breathy` | more breath than tone, quiet | LecheryAmoreVA (extras) |
+
+A character gets a primary and an alternate: `Person(..., voice = ("soft", "breathy"))`
+(a single string means no alternate, `None` means silent). When a voice starts and
+someone else in the scene already uses her primary, she switches to her alternate, so
+two women never sound like one. Known pairs (girlfriends, the twins, mother and
+daughter) have different primaries anyway.
+
+### Files: the folder is the registry
+
+```
+audio/voice/<profile>/<kind>-<intensity>-NN.ogg    moan-soft-03.ogg, oral-heavy-11.ogg
+audio/voice/<profile>/<oneshot>-NN.ogg             climax-02.ogg, gasp-01.ogg
+```
+
+Nothing is declared in code: at init every file matching this pattern (in the game and
+in every mod folder) is read into `voice_registry`. A mod adds a profile by adding a
+folder, or extends one (`mods/MyMod/audio/voice/bright/oral-soft-20.ogg` joins `bright`'s
+oral-soft set). A set without files stays silent and logs a warning.
+
+Base sets: `moan-soft`, `moan-heavy` (2–4 s phrases: two or three moans and the breath
+between), `oral-soft`, `oral-heavy`, and the one-shots `climax`, `gasp`. Mono Ogg
+Vorbis, levelled by RMS: soft −30, heavy −24.6, climax −22, gasp −30.6 dBFS, peak
+≤ −1 dBFS (oral smacks are left unlimited and may sit lower). Masters, cutting scripts
+and a list of which second each clip came from live outside the repo in
+`M:\MTS Project\audio-masters\voice`; licences in `game/audio/voice/CREDITS.txt`.
+
+### In a scene
+
+```python
+$ start_voice(aona, "moan", "soft")      # start
+$ start_voice(aona, "moan", "heavy")     # switch: the clip fades, a breath, the new set
+$ play_voice(aona, "climax")             # one-shot; a running set picks up again after it
+$ stop_voice(aona)                       # one person; stop_voice() stops everyone
+```
+
+`image.show_video(9, voice = (aona, "moan", "heavy"))` does the `start_voice` right
+before the video; `voice = (aona, None)` stops her. Without `voice` a running voice
+simply goes on. Use it where picture and sound change together (a run of videos);
+scenes with ordinary dialogue use `start_voice`.
+
+A one-shot that should stand alone (she passes out after it) stops the set first:
+`$ stop_voice(emiko, fadeout = 0.2)` then `$ play_voice(emiko, "climax")`.
+
+### Sandboxes
+
+`start_sandbox(..., voice_person = emiko, voice_map = {...})`: every position change
+starts the matching set; "cum" plays her climax with the animation. `voice_map` maps a
+position to `(kind, intensity)` or `None` (silence); positions it leaves out use
+`SANDBOX_VOICE_DEFAULTS`: `handjob` silent, `blowjob` oral heavy,
+`missionary`/`doggy`/`cowgirl` moan heavy. Without `voice_person` a sandbox is silent.
+
+### How it plays
+
+- Each running voice is a **queue** on its own channel: clip, `<silence n>`, clip, …
+  drawn from a **shuffle bag** (every clip once before any repeats, never the same clip
+  twice in a row).
+- Gaps: moan soft 2.5–6 s, heavy 0.8–3 s; oral soft 0.3–1.2 s, heavy 0.1–0.6 s (oral is
+  one continuous act — seconds of silence in it read as drop-outs). Each clip plays 0 to
+  −4 dB under its level, so a repeat doesn't sound identical.
+- A second voice joining starts 1–2 s after the first, so they don't open in unison.
+- `voice_state` (saved, rolls back) says who should be heard; a 4 Hz tick tops queues up
+  and, after a load, a rollback or a hidden UI, rebuilds or stops channels until they
+  match it. Muted slider or skipping: nothing is rebuilt, and `play_voice` does nothing
+  while skipping.
+- `begin_event` stops any leftover voice (0.5 s), `end_event` stops every voice — every
+  way out of a scene passes there, replays included; `map_entry` does too, for a scene
+  left through a decision menu's Leave. **A decision branch or fragment calls
+  `begin_event` again, so it starts its voices itself** — a voice does not carry over
+  from the scene into a branch.
+- Un-hiding the UI replays the statements since the last click; `play_voice` does
+  nothing during that replay, so a climax isn't heard twice.
+
+The engine-free part (registry, bag, gaps, profile choice, reconcile, sandbox map) is
+`game/python-packages/scene_voices.py`, tested by `tools/test_scene_voices.py`; the
+playing is `game/scripts/voices.rpy`.
 
 ---
 
@@ -356,6 +444,13 @@ with `volume`. Same licence rules as music: CC0, CC BY or CC BY-SA, never NC or 
 
 **Constants** — `AMBIENCE_EVENT_VOLUME = 0.35` · `AMBIENCE_FADE = 1.5` ·
 `AMBIENCE_CHANNELS = ("ambience_a", "ambience_b")`.
+
+**Scene voices** — `start_voice(person, kind, intensity, volume=1.0)` ·
+`stop_voice(person=None, fadeout=1.0)` · `play_voice(person, oneshot, volume=1.0)` ·
+`Person(..., voice=None | "profile" | ("primary", "alternate"))` ·
+`Image_Series.show_video(step, pause=False, variant=-1, voice=None)` ·
+`start_sandbox(..., voice_person=None, voice_map=None)` · `voice_registry` ·
+`SANDBOX_VOICE_DEFAULTS` · `VOICE_CHANNELS = ("scene_voice_1", "scene_voice_2", "scene_voice_3")`.
 
 **State** — `default ambience_state` (saved): the active channel, the playing sound and
 its volume, whether it is ducked, and the current location `(kind, key)`.

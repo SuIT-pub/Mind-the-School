@@ -46,6 +46,11 @@ class BagTests(unittest.TestCase):
         sequence = [bag.next() for _ in range(300)]
         self.assertTrue(all(a != b for a, b in zip(sequence, sequence[1:])))
 
+    def test_empty_bag_gives_nothing(self):
+        # a saved voice whose files are gone (renamed set, removed mod) must
+        # not crash the voice tick
+        self.assertIsNone(ShuffleBag([], random.Random(0)).next())
+
     def test_single_item_repeats(self):
         bag = ShuffleBag(["a"], random.Random(0))
         self.assertEqual([bag.next() for _ in range(3)], ["a", "a", "a"])

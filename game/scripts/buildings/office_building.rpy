@@ -410,15 +410,17 @@ label work_office_session_event_first_naughty (**kwargs):
     $ image.show(15)
     emiko "Then please lean back and let me take care of you."
     
-    $ image.show_video(16, True)
+    $ image.show_video(16, True, voice = (emiko, "oral", "soft"))
 
     $ image.show_video(17, True)
 
-    $ image.show_video(18, True)
+    $ image.show_video(18, True, voice = (emiko, "oral", "heavy"))
 
     $ image.show_video(21, True)
 
     # secretary starts giving blow and titjob
+    # the knock cuts her off: from here she has to keep quiet under the desk
+    $ stop_voice(emiko, fadeout = 0.2)
     $ image.show(22)
     subtitles "*Knock! Knock!*"
     $ image.show(23)
@@ -528,14 +530,14 @@ label work_office_session_event_first_naughty (**kwargs):
     call Image_Series.show_image(image, 62, 63, pause = True) from _call_work_office_session_event_first_naughty_8
     
     
-    $ image.show_video(64)
+    $ image.show_video(64, voice = (emiko, "moan", "soft"))
     pause 1.0
 
     $ image.show_video(65)
     emiko "Oh yes! Yes! Yes!"
     headmaster "What were you thinking doing that with Yuriko sitting just in front of me!"
     emiko "I'm sorry! *moan* I couldn't resist!"
-    $ image.show_video(66)
+    $ image.show_video(66, voice = (emiko, "moan", "heavy"))
     headmaster "You will be punished for that!"
     emiko "Yes, I deserve it!... But it was so hot! *moan*"
     headmaster "I see that, you're as wet as a river!"
@@ -543,9 +545,10 @@ label work_office_session_event_first_naughty (**kwargs):
     headmaster "I will make sure you will never forget this!"
     headmaster "Take this!"
     $ image.show_video(68)
+    $ play_voice(emiko, "climax")
     emiko "OH MY GOD! YES! YES! YES!" (interact = False)
     pause 3.0
-    $ image.show_video(69)
+    $ image.show_video(69, voice = (emiko, None))
     # headmaster cums
     emiko "Oh my god! That was amazing!"
     $ image.show(70)
@@ -555,7 +558,7 @@ label work_office_session_event_first_naughty (**kwargs):
     $ image.show(71)
     headmaster "Now get on your knees and open your mouth!"
     # headmaster deepthroats her
-    $ image.show_video(72)
+    $ image.show_video(72, voice = (emiko, "oral", "heavy"))
     emiko "Hmmpf! *gag* *gag* *gag*"
     headmaster "That's what you get for almost exposing us!"
     $ image.show_video(73)
@@ -563,7 +566,7 @@ label work_office_session_event_first_naughty (**kwargs):
     # headmaster cums in her throat
     $ image.show_video(74)
     pause 5.3
-    $ image.show_video(75)
+    $ image.show_video(75, voice = (emiko, None))
     emiko "*cough* *cough* *cough*"
     $ image.show(76)
     headmaster "Now clean yourself up and get back to work!"
