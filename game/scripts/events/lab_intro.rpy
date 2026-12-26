@@ -1018,14 +1018,17 @@ label lab_intro_8 (**kwargs):
 init 2 python: 
     set_current_mod('base')
 
-    office_building_events["look_around"].add_event(
+    # The spill happens in the school building corridor, by the classroom
+    # where Luna, Lin and Gloria are talking, so it sits on its patrol (like 7).
+    sb_events["patrol"].add_event(
         Event(EVENT_RANDOM, "lab_intro_9",
             TimeCondition(weekday = "d", daytime = "f"),
             ProgressCondition("lab_intro", 8),
             ItemCondition("lab_test_potion"),
             ReplayCategoryOption("lab_intro"),
             Pattern("main", "images/events/lab_intro/lab_intro_9/lab_intro_9 <step>.webp"),
-            thumbnail = "images/events/lab_intro/lab_intro_9/lab_intro_9 0.webp"),
+            thumbnail = "images/events/lab_intro/lab_intro_9/lab_intro_9 0.webp",
+            title = "Chemical Mishap"),
     )
 
 # Chemical Mishap
@@ -1081,14 +1084,17 @@ label lab_intro_9 (**kwargs):
 init 2 python: 
     set_current_mod('base')
 
-    office_building_events["look_around"].add_event(
+    # He goes back to the corridor of the spill and finds the girls in the
+    # classroom, so it follows lab_intro_9 onto the school building patrol.
+    sb_events["patrol"].add_event(
         Event(EVENT_RANDOM, "lab_intro_10",
             TimeCondition(weekday = "d", daytime = "f"),
             ProgressCondition("lab_intro", 9),
             ItemCondition("lab_test_potion"),
             ReplayCategoryOption("lab_intro"),
             Pattern("main", "images/events/lab_intro/lab_intro_10/lab_intro_10 <step>.webp"),
-            thumbnail = "images/events/lab_intro/lab_intro_10/lab_intro_10 0.webp"),
+            thumbnail = "images/events/lab_intro/lab_intro_10/lab_intro_10 0.webp",
+            title = "Investigation"),
     )
 
 # Investigation unlocks after Chemical Mishap
@@ -1242,12 +1248,16 @@ init 2 python:
     # blurred office background (f.webp ... the empty plate of the secretary view,
     # no baked-in Emiko, so the overlaid paperdoll can't double her). No bespoke
     # CGs, hence no Pattern. Gated behind the Investigation (lab_intro 10).
-    # Registered on the "call secretary → talk" action, same as lab_intro_6.
+    # Registered on "call secretary → talk": he calls Emiko in.
+    # 11–15 are one week: 11 in the afternoon, 12 the same evening, 13 the next
+    # morning, 14 on Thursday, 15 on Friday. Monday/Tuesday only, so 13 lands
+    # before Thursday and 14 and 15 follow in the same week.
     lab_intro_11_event = Event(EVENT_RANDOM, "lab_intro_11",
-            TimeCondition(weekday = "d", daytime = "d"),
+            TimeCondition(weekday = "1-2", daytime = "4-5"),
             ProgressCondition("lab_intro", 10),
             ReplayCategoryOption("lab_intro"),
-            thumbnail = "images/background/office building/secretary 6 1 0.webp")
+            thumbnail = "images/background/office building/secretary 6 1 0.webp",
+            title = "Analysis")
     office_building_call_secretary_events["talk"].add_event(lab_intro_11_event)
 
 # Analysis unlocks after Investigation
@@ -1371,14 +1381,16 @@ init 2 python:
     # Frustration ... Headmaster works late in the storage room lab, trying to
     # isolate the catalyst. Its CGs come from the "main" Pattern, which reaches
     # the label only through kwargs. Gated behind the Analysis (lab_intro 11).
-    # Registered on the "call secretary → talk" action, same as lab_intro_6.
+    # Office → Work → Lab → Research in the evening: he is alone in the lab.
+    # Monday/Tuesday like 11, so 13 the next morning comes before Thursday.
     lab_intro_12_event = Event(EVENT_RANDOM, "lab_intro_12",
-            TimeCondition(weekday = "d", daytime = "d"),
+            TimeCondition(weekday = "1-2", daytime = 6),
             ProgressCondition("lab_intro", 11),
             ReplayCategoryOption("lab_intro"),
             Pattern("main", "images/events/lab_intro/lab_intro_12/lab_intro_12 <step>.webp"),
-            thumbnail = "images/events/lab_intro/lab_intro_12/lab_intro_12 2.webp")
-    office_building_call_secretary_events["talk"].add_event(lab_intro_12_event)
+            thumbnail = "images/events/lab_intro/lab_intro_12/lab_intro_12 2.webp",
+            title = "Frustration")
+    office_building_lab_events["research"].add_event(lab_intro_12_event)
 
 # Frustration unlocks after Analysis and Secretary's Spin
 label lab_intro_12 (**kwargs):
@@ -1549,15 +1561,16 @@ init 2 python:
     # Strategic Planning ... Headmaster and Emiko discuss the plan to fix the girls
     # in the classroom. Pure dialogue on Emiko's paperdoll; the blurred background
     # comes from the "main" Pattern, which reaches the label only through kwargs.
-    # Gated behind the Frustration (lab_intro 12). Registered on the "call
-    # secretary → talk" action, same as lab_intro_6.
-    lab_intro_13_event = Event(EVENT_RANDOM, "lab_intro_13",
-            TimeCondition(weekday = "d", daytime = "d"),
+    # Gated behind the Frustration (lab_intro 12). A time event on the next
+    # morning: he fell asleep in the lab, and Emiko finds him there.
+    lab_intro_13_event = Event(EVENT_ALWAYS, "lab_intro_13",
+            TimeCondition(weekday = "d", daytime = 1),
             ProgressCondition("lab_intro", 12),
             ReplayCategoryOption("lab_intro"),
             Pattern("main", "images/events/lab_intro/lab_intro_13/lab_intro_13 <step>.webp"),
-            thumbnail = "images/events/lab_intro/lab_intro_13/lab_intro_13 0.webp")
-    office_building_call_secretary_events["talk"].add_event(lab_intro_13_event)
+            thumbnail = "images/events/lab_intro/lab_intro_13/lab_intro_13 0.webp",
+            title = "Strategic Planning")
+    time_check_events.add_event(lab_intro_13_event)
 
 # Strategic Planning unlocks after Frustration
 label lab_intro_13 (**kwargs):
@@ -1729,14 +1742,15 @@ init 2 python:
     # head off to class and he pours the rest of the coffee away.
     # Wired: blurred lab bg (lab_intro_3 6), dark staff room (c teacher),
     # daytime staff room (teacher 1 1 0), paperdolls for teachers who speak TO him.
-    lab_intro_14_event = Event(EVENT_RANDOM, "lab_intro_14",
-            TimeCondition(weekday = 4, daytime = "d"),
+    # A time event on Thursday morning: it starts before dawn in the lab.
+    lab_intro_14_event = Event(EVENT_ALWAYS, "lab_intro_14",
+            TimeCondition(weekday = 4, daytime = 1),
             ProgressCondition("lab_intro", 13),
             ReplayCategoryOption("lab_intro"),
             Pattern("main", "images/events/lab_intro/lab_intro_14/lab_intro_14 <step>.webp"),
             thumbnail = "images/events/lab_intro/lab_intro_14/lab_intro_14 0.webp",
             title = "Morning Brew")
-    office_building_call_secretary_events["talk"].add_event(lab_intro_14_event)
+    time_check_events.add_event(lab_intro_14_event)
 
 # Morning Brew, unlocks after Strategic Planning and Brewing Session on Thursday
 label lab_intro_14 (**kwargs):
@@ -2111,6 +2125,25 @@ label lab_intro_14 (**kwargs):
 # endregion
 ##############################
 
+###########################
+# region PTA Refreshments #
+
+init 2 python:
+    set_current_mod('base')
+    
+    # PTA Refreshments ... the Friday after Morning Brew. EVENT_BLOCKING in
+    # time_check_events: it is this week's PTA meeting and replaces
+    # pta_meeting (same slot, Friday morning). No thumbnail until the renders
+    # exist; the scene comment lists the planned steps.
+    lab_intro_15_event = Event(EVENT_BLOCKING, "lab_intro_15",
+            TimeCondition(weekday = 5, daytime = 1),
+            ProgressCondition("lab_intro_faculty", 1),
+            NOT(ProgressCondition("lab_intro_parents")),
+            ReplayCategoryOption("lab_intro"),
+            Pattern("main", "images/events/lab_intro/lab_intro_15/lab_intro_15 <step>.webp"),
+            title = "PTA Refreshments")
+    time_check_events.add_event(lab_intro_15_event)
+
 # PTA Refreshments - Friday morning after Morning Brew
 label lab_intro_15 (**kwargs):
     $ begin_event(**kwargs)
@@ -2128,7 +2161,7 @@ label lab_intro_15 (**kwargs):
     # Garcia's tattoos, and Yuriko watches. Emiko clears up and mentions she has
     # plans tonight.
     # Camera setups (the steps inside one setup are the same shot re-posed):
-    #   A  meeting room side table with the two jugs and the little corner sink: 0, 25
+    #   A  the drinks trolley by the wall with the two jugs, table behind: 0, 25
     #   B  the meeting room door, seen from inside: 1, 6
     #   C  the mothers' end of the table, close: 2, 3, 4, 5
     #   E  the whole table from the head, where the Headmaster stands: 7, 9, 11, 12, 18, 19
@@ -2138,9 +2171,8 @@ label lab_intro_15 (**kwargs):
     #   I  Adelaide and her folder: 16, 17
     #   J  Yuriko in her seat: 8, 15, 20
     #   K  the room after the meeting, Adelaide and Chloe: 21, 22, 23, 24
-    # Wired: Pattern "main" steps 0–25 (no art yet; the Event definition with
-    # Pattern("main", "images/events/lab_intro/lab_intro_15/lab_intro_15 <step>.webp")
-    # is still missing). Paperdolls only where someone talks TO the Headmaster:
+    # Wired: Pattern "main" steps 0–25 (no art yet). Paperdolls only where
+    # someone talks TO the Headmaster:
     # Emiko at the start (over step 0) and at the end (over step 25), the three
     # mothers for the small talk about their daughters (over step 5).
 
@@ -2150,12 +2182,12 @@ label lab_intro_15 (**kwargs):
     # Before the meeting: Emiko and the two jugs
 
     # IMAGE (lab_intro_15 0) · A: the empty meeting room in the morning, chairs
-    # still pushed in. On the side table next to the little corner sink, two
-    # glass jugs of lemonade, beaded with condensation, and a stack of paper
-    # cups. Thin lemon slices float in one jug; the other is plain. Emiko is
-    # squaring the stack of cups.
+    # still pushed in. On the drinks trolley by the wall, two glass jugs of
+    # lemonade, beaded with condensation, and rows of drinking glasses. Thin
+    # lemon slices float in one jug; the other is plain. Emiko is setting out
+    # the glasses.
     $ image.show(0)
-    subtitles "The meeting room smells of furniture polish and the radiator that's been on since seven. On the side table Emiko has set out two glass jugs of lemonade, sweating in the warm air, and a stack of paper cups."
+    subtitles "The meeting room smells of furniture polish and the radiator that's been on since seven. On the drinks trolley Emiko has set out two glass jugs of lemonade, sweating in the warm air, and two neat rows of glasses."
     subtitles "One jug has thin lemon slices floating in it. The other doesn't."
 
     $ paperdoll_manager.set_background(image[0], blur = True)
@@ -2202,39 +2234,40 @@ label lab_intro_15 (**kwargs):
     headmaster.think "Seven pages. Stapled. God help me."
 
     # IMAGE (lab_intro_15 3) · C: same shot, all three seated. Emiko has come
-    # round to them with the lemon-slice jug and a cup held out; Adelaide is
+    # round to them with the trolley and holds out a glass from the lemon-slice
+    # jug; Adelaide is
     # turned towards the jug, delighted, one hand pointing at the slices.
     $ image.show(3)
     emiko "Lemonade, ladies? It's warm in here already."
     adelaide "Oh, the lemon slices, look. Emiko, that looks lovely."
     emiko.think "*Told him.*"
 
-    # IMAGE (lab_intro_15 4) · C: same shot. Adelaide holding the paper cup just
+    # IMAGE (lab_intro_15 4) · C: same shot. Adelaide holding the glass just
     # under her nose, eyes half closed, sniffing it like a cook; Nubia already
-    # drinking; Yuki with her cup still on the table.
+    # drinking; Yuki with her glass still on the table.
     $ image.show(4)
-    subtitles "Adelaide takes the first cup, and sniffs it the way she'd sniff a pot of soup in her own kitchen, before she drinks."
+    subtitles "Adelaide takes the first glass, and sniffs it the way she'd sniff a pot of soup in her own kitchen, before she drinks."
     adelaide "Fresh lemons, not from concentrate. You spoil us. It's a touch sweet, but I'll forgive you."
     nubia "Beats the sludge you gave us last time. No offence."
     emiko "None taken. The last lot really was sludge."
 
     # IMAGE (lab_intro_15 5) · C: same shot, Emiko gone. Nubia with her head
-    # tipped back, cup half drained; Yuki holding hers in both hands at her
+    # tipped back, glass half drained; Yuki holding hers in both hands at her
     # chin, looking round the room over the rim; Adelaide drinking.
     $ image.show(5)
-    subtitles "Nubia drains half the cup in one go. Yuki holds hers in both hands for a while, then drinks it slowly, looking round the room over the rim."
+    subtitles "Nubia drains half the glass in one go. Yuki holds hers in both hands for a while, then drinks it slowly, looking round the room over the rim."
 
     # Small talk while they settle. The three of them talk to him: paperdolls.
     $ paperdoll_manager.set_background(image[5], blur = True)
     $ yuki.register_paperdoll()
     $ adelaide.register_paperdoll()
     $ nubia.register_paperdoll()
-    $ yuki.display(PDAImage(pose = "12", outfit = "casual", level = 1, mood = "neutral", mouth = "closed"),
-        PDAPreset("close_body_left", duration = 0.0))
-    $ adelaide.display(PDAImage(pose = "1", outfit = "casual", level = 1, mood = "happy", mouth = "closed"),
+    $ yuki.display(PDAImage(pose = "12", outfit = "casual", level = 2, mood = "neutral", mouth = "closed"),
+        PDAMove(alignX = -0.08, alignY = -0.1, zoom = 2))
+    $ adelaide.display(PDAImage(pose = "1", outfit = "casual", level = 2, mood = "happy", mouth = "closed"),
         PDAPreset("close_body_center", duration = 0.0))
-    $ nubia.display(PDAImage(pose = "2", outfit = "casual", level = 1, mood = "happy", mouth = "closed"),
-        PDAPreset("close_body_right", duration = 0.0))
+    $ nubia.display(PDAImage(pose = "2", outfit = "casual", level = 2, mood = "happy", mouth = "closed"),
+        PDAMove(alignX = 1.16, alignY = -0.1, zoom = 2))
     headmaster "How's Soyoon getting on, Mrs. Yamamoto?"
     $ yuki.display(PDAImage(pose = "21", mood = "happy", mouth = "open"))
     yuki "Oh, you know Soyoon. Polite to everybody, friends with nobody."
@@ -2257,7 +2290,7 @@ label lab_intro_15 (**kwargs):
     nubia "Mine's fine."
     $ nubia.display(PDAImage(mouth = "closed"))
     $ yuki.display(PDAImage(pose = "7", mood = "neutral", look = "avert"))
-    subtitles "Nubia says it into her cup, and drinks. Yuki glances from one of them to the other and says nothing at all."
+    subtitles "Nubia says it into her glass, and drinks. Yuki glances from one of them to the other and says nothing at all."
     headmaster.think "That was a very quick change of subject. ...Not my business. Probably not my business."
 
     ########################################
@@ -2273,7 +2306,7 @@ label lab_intro_15 (**kwargs):
     lily "They were in my hand. They were in my hand the whole time. Nobody tell anyone."
 
     # IMAGE (lab_intro_15 7) · E: the whole table from the head. Everyone
-    # seated. Emiko pouring from the plain jug into the teachers' cups. Finola in
+    # seated. Emiko pouring from the plain jug into the teachers' glasses. Finola in
     # the chair at the far end of the table, as far from the camera as the room
     # allows, eyes down on her agenda.
     $ image.show(7)
@@ -2283,7 +2316,7 @@ label lab_intro_15 (**kwargs):
     # IMAGE (lab_intro_15 8) · J: Yuriko in her seat across from the mothers,
     # notebook open on the table in front of her. Emiko beside her, holding the
     # plain jug; Yuriko with one hand raised flat, declining. Adelaide blurred in
-    # the foreground, leaning across with her cup.
+    # the foreground, leaning across with her glass.
     $ image.show(8)
     emiko "Yuriko? Lemonade?"
     yuriko "No, thank you."
@@ -2295,7 +2328,7 @@ label lab_intro_15 (**kwargs):
     # The meeting
 
     # IMAGE (lab_intro_15 9) · E: the meeting under way, everyone sitting
-    # properly, agendas out, cups in front of them. Adelaide upright with her pen
+    # properly, agendas out, glasses in front of them. Adelaide upright with her pen
     # in her hand.
     $ image.show(9)
     headmaster "Thank you all for coming. We've got a full agenda, so let's make a start. Item one: the maintenance budget for next term."
@@ -2316,11 +2349,11 @@ label lab_intro_15 (**kwargs):
     headmaster "Item two. The spring fundraiser. The proposal is a parent-and-student social evening in the hall."
     nubia "A social! With music? Do schools still do those? I used to sneak out to those. I used to sneak {i}in{/i} to those, actually, I wasn't even at that school..."
 
-    # IMAGE (lab_intro_15 12) · E: Nubia doubled over laughing, setting her cup
+    # IMAGE (lab_intro_15 12) · E: Nubia doubled over laughing, setting her glass
     # down so she doesn't spill it; Yuki laughing along beside her; Adelaide
     # still leaning back.
     $ image.show(12)
-    subtitles "She laughs so hard at herself that she has to put her cup down."
+    subtitles "She laughs so hard at herself that she has to put her glass down."
     nubia "Sorry. Sorry. Yes. Do it. The girls would love it."
     yuki "The third Saturday in May would be good. Soyoon has nothing on. Soyoon never has anything on."
 
@@ -2335,7 +2368,7 @@ label lab_intro_15 (**kwargs):
     adelaide "I support the salad bar. I'll run it myself."
 
     # IMAGE (lab_intro_15 14) · H: Zoe and Yulan on the far side of the table.
-    # Zoe looking sideways at Yulan; Yulan, cup at her lips, one eyebrow raised
+    # Zoe looking sideways at Yulan; Yulan, glass at her lips, one eyebrow raised
     # a fraction.
     $ image.show(14)
     subtitles "Across the table, Zoe catches Yulan's eye. Yulan raises one eyebrow by about a millimetre. Neither of them says anything."
@@ -2422,11 +2455,11 @@ label lab_intro_15 (**kwargs):
     # Clearing up: Emiko
 
     # IMAGE (lab_intro_15 25) · A: same shot as step 0, twenty minutes later.
-    # The room empty, chairs pushed out at angles, cups everywhere. Emiko at the
-    # corner sink, tipping the lemon-slice jug out, a slice sliding down the
-    # side.
+    # The room empty, chairs pushed out at angles, glasses everywhere on the
+    # table. Emiko at the trolley, loading used glasses onto it; the
+    # lemon-slice jug already back on the top shelf.
     $ image.show(25)
-    subtitles "Twenty minutes later the room's empty except for the two of them and the smell of lemons. Emiko is emptying the jug with the lemon slices down the little sink in the corner."
+    subtitles "Twenty minutes later the room's empty except for the two of them and the smell of lemons. Emiko is collecting the glasses onto the trolley. The jug with the lemon slices went back on it first."
 
     $ paperdoll_manager.set_background(image[25], blur = True)
     $ emiko.display(PDAImage(pose = "34", mood = "neutral", mouth = "closed"),
@@ -2448,12 +2481,15 @@ label lab_intro_15 (**kwargs):
     emiko "...Yes. That's exactly what it is. Going out."
     $ emiko.display(PDAImage(pose = "8", mood = "shining", mouth = "closed"))
     emiko.think "*Bless him. He hasn't got the faintest idea.*"
-    subtitles "She rinses the jug under the tap, turns it upside down on the draining board, and goes off down the corridor humming."
+    subtitles "She sets the last glasses on the trolley and wheels it out, the lemon jug clinking against them at every bump, and goes off down the corridor humming. Whatever's left in that jug is going down the staff-room sink, not anyone else's throat."
     $ emiko.display(PDAPreset("outside", duration = 0.4))
 
     $ set_progress("lab_intro_parents", 1)
 
     $ end_event(END_NEW_DAYTIME, **kwargs)
+
+# endregion
+###########################
 
 # The Discovery unlocks after Chemical Mishap
 label lab_intro_16 (**kwargs):
