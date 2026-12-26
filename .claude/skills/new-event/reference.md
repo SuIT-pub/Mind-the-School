@@ -17,6 +17,7 @@ and the wiki disagree, the code wins. Look it up in `game/scripts/`.
 11. Pools by building
 12. Cast keys
 13. Situation wiring
+14. Scene composition: camera setups, image steps, continuity
 
 ---
 
@@ -230,3 +231,77 @@ my_sit_scene_events.add_event(
 ```
 
 Situation scenes end with `$ end_event(END_NONE, **kwargs)` followed by `return`. Every resolution needs at least one effect (`DummyEffect()` as a placeholder). Hint text and teasers are written as the headmaster's case notes. Full model: `wiki/Building-Situations.md`.
+
+## 14. Scene composition: camera setups, image steps, continuity
+
+LO renders the images himself from the plan written into the scene. The comments are his shot list. They have to agree with the text, with each other, and with the actual set. The reference build is `lab_intro_15` in `game/scripts/events/lab_intro.rpy`.
+
+### The SCENE comment (top of the label)
+
+```python
+    # SCENE · lab_intro_15
+    # <who, where, when; what happens; how it ends, in 5–10 lines>
+    # Camera setups (the steps inside one setup are the same shot re-posed):
+    #   A  the drinks trolley by the wall with the two jugs, table behind: 0, 25
+    #   B  the meeting room door, seen from inside: 1, 6
+    #   C  the mothers' end of the table, close: 2, 3, 4, 5
+    # Wired: Pattern "main" steps 0–25 (no art yet). Paperdolls only where
+    # someone talks TO the Headmaster: Emiko over step 0 and 25, ...
+```
+
+- **A setup is one camera**: same position, height, direction and lens. Steps inside a setup only re-pose, add or remove people and props. Those are cheap for LO, so plan generously: a step for every visible reaction or movement, including the Headmaster's (he has no paperdoll) and bystanders'.
+- If a step moves the camera (closer, tighter, a reverse angle, another person), it is a **new setup**, even if it follows directly. Don't hide a new camera under an old letter.
+- Letters run consecutively (A, B, C … no gaps). Rename them when setups are added or dropped.
+- Leave the paperdoll line in the SCENE comment up to date: which person, over which step.
+
+### The IMAGE comment (above each `image.show(n)`)
+
+```python
+    # IMAGE (lab_intro_15 3) · C: same shot, all three seated. Emiko has wheeled
+    # the trolley round and holds out a glass; Adelaide is turned towards the
+    # jug, delighted, one hand pointing at the slices.
+    $ image.show(3)
+```
+
+- The number equals the `image.show(n)` number, always. Renumber both together.
+- Say the setup letter, then what is **different from the last step of that setup** ("same shot, Emiko gone", "same shot as step 8"). LO renders from the delta.
+- Name everyone in frame, where they are, what their hands and eyes do, and the story-relevant props. Something the text depends on (which jug has the lemon slices, the face-down pages) has to be visible in the description.
+
+### Paperdoll over a render
+
+- Paperdolls only where someone talks **to the Headmaster**. Character-to-character exchanges stay on renders; a paperdoll mid-exchange stares at the player.
+- `set_background(image[n], blur = True)` uses render n as the backdrop. **That render must not contain the paperdolled person**, or she appears twice (blurred in the render, sharp in front). Either keep her out of render n, or have LO render an empty variant for the backdrop (its own step number) and wire that one into `set_background`.
+- Headmaster POV setups don't show the Headmaster. Shots where he reacts need their own setup.
+
+### Continuity and consistency
+
+Check these across the whole scene, not just per line:
+
+- **Set**: every prop and fixture the text uses must exist in the set LO actually has (or will plausibly add). When a set render exists, read it before writing camera notes. If the text needs something the set lacks and it would look wrong there (a sink in a boardroom), propose a rewrite of the text, not a new prop.
+- **Props**: one name and one count throughout (two jugs, glasses not cups, a trolley not a sideboard). After changing a prop, grep the scene for every old mention (comments, subtitles, dialogue) and fix them all.
+- **Blocking**: fix a seating/standing plan once and keep it. Who sits where decides camera C vs. its reverse J, what's foreground, who can lean in from which side. Write it down when several setups share a room.
+- **State over time**: chairs pushed in before, angled after; full glasses, then drained, then cleared; who has arrived or left. A later step from the same setup has to show the changes since.
+- **Presence**: everyone the text has in the room is either in frame or plausibly off-frame. Nobody vanishes or appears between two steps of the same setup without the text saying so.
+- **Light and time**: the light matches the time of day and the scene's mood, within what the set's materials allow (dark wood won't do cold morning light; warm and moderately bright is fine).
+- **Genre signal**: the image should read as what the text says. Whisky tumblers and night lighting turn a PTA lemonade into a bar; a laptop with a terminal screen pulls the eye away from the story.
+
+### Camera notes for LO
+
+When LO asks where to put the camera, give for each setup:
+
+| Item | Example |
+|---|---|
+| Position | "on the picture-wall side behind seats 2–3" |
+| Height | floor 0.2–0.3 m · seated eye 1.1–1.3 m · standing eye 1.6–1.75 m |
+| Direction | "across the table onto the mothers, sofas behind them" |
+| Lens | ~35 mm for the whole room / group, 50–70 mm to compress a doorway, ~85 mm for faces and hands |
+| Focus / depth | what is sharp, what may go soft (foreground shoulder, background table) |
+| Frame | what must be in it (all hands for a vote, both jugs whole) and what must not (the paperdolled person, distracting props) |
+
+### Reviewing a render LO shows
+
+Compare it to the IMAGE comment and the text, and report in order of weight: story props readable? light/time of day right? genre signal right? prop count and names match? cut-off objects that read as unknown fragments (show enough of the object, or cut it fully)? distracting props? continuity with the other steps of the setup? Say what already works, too.
+
+### Ask instead of guessing
+
+The composition is LO's. When something can't be settled from the text, the set render or the existing scenes, ask before writing it into the plan: the room layout, which end of a table is the head, whether a person is in the render, what a grey shape in his render is, whether a prop exists. Answer LO's questions and recommend; change the scene only after his OK.

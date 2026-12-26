@@ -1,6 +1,6 @@
 ---
 name: new-event
-description: Use when creating a new Mind the School event or scene (Ren'Py Event definition + scene label) — a building/pool event, a situation pool/threshold/resolution/measure scene, a time-triggered story beat, a composite with fragments, a select/routing event, or a journal/misc event. Covers definition, gating, selectors, wiring, the scene label (images, video, paperdoll, dialogue, decision menu, stats, situations, flags) and verification.
+description: Use when creating or reworking a Mind the School event or scene (Ren'Py Event definition + scene label) — a building/pool event, a situation pool/threshold/resolution/measure scene, a time-triggered story beat, a composite with fragments, a select/routing event, or a journal/misc event — and when planning or reviewing its renders (shot list, camera setups, camera positions, continuity against LO's set renders). Covers definition, gating, selectors, wiring, the scene label (images, video, paperdoll, dialogue, decision menu, stats, situations, flags), visual composition and verification.
 ---
 
 # New Event
@@ -33,6 +33,10 @@ Do not start writing until each of these has an answer. Ask in one batch, not on
 
 Project rule: rework/creation goes **one event at a time** — present the plan (summary +
 definition sketch + scene beats) and wait for LO's OK before implementing.
+
+When anything is unclear — here or later, in the text, the set or the shot plan — ask LO
+instead of guessing. A wrong guess baked into dialogue and shot list costs more to undo
+than a question.
 
 ### 2. Pick the kind → template
 
@@ -100,6 +104,22 @@ dialogue (`headmaster`, `emiko`, `Person["key"].say/think/whisper/shout`,
 stats (`change_stats_with_modifier`) · situation bar (`apply_progress_change`) ·
 progress · GameData flags · lasting modifiers (`load_modifier`) · situation activation.
 
+### 5b. Plan the visuals (renders)
+
+When the scene gets renders, the comments in it are LO's shot list. Follow
+`reference.md` §14:
+
+- A `SCENE` comment at the top: summary, **camera setups** (letter → camera → steps; steps
+  in one setup = same camera, re-posed), and which paperdoll sits over which step.
+- An `IMAGE (<event> <n>) · <setup>:` comment above every `image.show(n)`, numbered like
+  the call, describing what changed since that setup's last step.
+- Plan generously inside a setup (reactions, bystanders, the Headmaster); a moved camera
+  is a new setup.
+- Keep text, comments and the actual set consistent: props, counts, seating, state over
+  time, light. If LO shows a set or render, read it and check against it.
+- If LO asks for camera hints: position, height, direction, lens, focus, must/must-not in
+  frame.
+
 ### 6. Wire it
 
 - Pool event: `<pool>.add_event(event)` in the same init block.
@@ -157,6 +177,14 @@ progress · GameData flags · lasting modifiers (`load_modifier`) · situation a
 - [ ] Every `call ... from _id` has a project-unique id (convention: `_<event>_<n>` or a short prefix like `_nm_go_np_fix`).
 - [ ] Stat amounts use the constants (`TINY`/`SMALL`/`MEDIUM`/`LARGE`, `DEC_*`), never raw numbers in `change_stats_with_modifier`.
 - [ ] Paperdolls: `register_paperdoll()` before `display()`; `level=` matches the scene's level; no manual teardown needed (`image.show` and `end_event` clear it).
+
+**Visuals & continuity** (scenes with renders, `reference.md` §14)
+- [ ] SCENE comment lists every setup; letters consecutive; every step number appears under exactly one setup; a moved camera got its own letter.
+- [ ] Every `image.show(n)` has an `IMAGE (<event> n)` comment with the same n and its setup letter.
+- [ ] A render used as `set_background` for a paperdoll does not contain that person.
+- [ ] Props have one name and one count throughout; after any prop change, a grep of the scene finds no old mention.
+- [ ] Seating/blocking and state over time (arrivals, glasses, chairs, light) are consistent across steps and setups.
+- [ ] Nothing the text needs is missing from the set LO has; open questions went to LO instead of into the plan.
 
 **Content rules (project canon)**
 - [ ] Every character is an adult; "student", "class", "dorm" are roles at an adult boarding school.

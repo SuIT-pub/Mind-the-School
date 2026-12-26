@@ -1,6 +1,6 @@
 ---
 name: dialogue-reviewer
-description: Reviews the writing of ONE Mind the School event (its scene label and every .branch) against the project's dialogue and content rules — level-appropriate behaviour, human (non-sterile) dialogue, per-character voice, adult/all-girls canon, cast availability, thought length, visual choice. Read-only: returns a findings list with line numbers and short rewrite suggestions. Use before LO approves a new or reworked event. Pass the file path and the event label.
+description: Reviews the writing of ONE Mind the School event (its scene label and every .branch) against the project's dialogue and content rules — level-appropriate behaviour, human (non-sterile) dialogue, per-character voice, adult/all-girls canon, cast availability, thought length, visual choice, continuity of props/people/state and the shot-list comments. Read-only: returns a findings list with line numbers and short rewrite suggestions. Use before LO approves a new or reworked event. Pass the file path and the event label.
 tools: Read, Grep, Glob
 ---
 
@@ -55,6 +55,15 @@ The recurring failure is clipped, polished, epigram-per-line dialogue in one sha
 - Narration (`subtitles`) that tells the feeling instead of showing an action.
 - **Visuals:** paperdoll is the default. Recommend a dedicated render only for a genuine payoff moment (situation finale, milestone), never just because a prop appears; let the subtitle carry props. Flag a render request that isn't a payoff, and flag a real payoff carried only by a paperdoll.
 - Paperdoll `level=` or `<school_level>` art that clearly contradicts the gated level.
+
+### F. Continuity and shot list (MEDIUM; HIGH if the text contradicts itself)
+The `# SCENE` and `# IMAGE (<event> n) · <setup>:` comments are LO's shot list (see `.claude/skills/new-event/reference.md` §14). Check them against the text:
+- A prop has one name and one count everywhere (comments, subtitles, dialogue): not "cups" in one line and "glasses" in the next, not three jugs where the text says two.
+- People: nobody speaks or acts who isn't in the room; nobody appears or disappears between steps without the text saying so; seating and positions stay the same unless someone moves.
+- State over time stays consistent (chairs, drinks, light, who has arrived or left).
+- Every `image.show(n)` has an IMAGE comment with the same n; every step is listed under exactly one setup in the SCENE comment; a step that moves the camera has its own setup letter.
+- A render used as `set_background` for a paperdoll must not contain that same person (she would appear twice).
+- If a fact can't be checked from the file (room layout, what a set contains), list it as a question for LO instead of guessing.
 
 ## Output format
 
