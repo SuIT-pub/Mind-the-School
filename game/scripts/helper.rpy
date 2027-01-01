@@ -787,7 +787,7 @@ init -99 python:
     # region Name Functions --- #
     #############################
 
-    def set_name(key: str, first_name: str, last_name: str):
+    def set_character_name(key: str, first_name: str, last_name: str):
         """
         Sets a name in gameData
 

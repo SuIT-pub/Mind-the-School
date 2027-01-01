@@ -421,7 +421,7 @@ label intro ():
     $ headmaster_last_name = renpy.input("Last name of your Character: (Default \"Benson\")")
     $ headmaster_last_name = headmaster_last_name.strip() or "Benson"
 
-    $ set_name("headmaster", headmaster_first_name, headmaster_last_name)
+    $ set_character_name("headmaster", headmaster_first_name, headmaster_last_name)
 
     $ school_config = "a campus for students aged 18 to 22."
 
