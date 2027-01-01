@@ -272,7 +272,7 @@ These are code-level, save-agnostic.
 
 **Editable (the Headmaster).** His name is player-chosen and lives in the save:
 
-- `set_name("headmaster", first, last)` writes `gameData["names"]["headmaster"]`.
+- `set_character_name("headmaster", first, last)` writes `gameData["names"]["headmaster"]`.
 - `get_name("headmaster")` → `(first, last)`, falling back to `default_names` if unset.
 - `get_name_str("headmaster")` → a joined string.
 - `default_names` (in `values.rpy`) holds the defaults for every editable key.
@@ -386,14 +386,14 @@ Related: registering a **sprite** for the same person is a separate call —
 | `get_person_char(key, alt=None, **kwargs)` | `Character` | `gallery.rpy` |
 | `get_person_char_with_key(group_key, name, char_type="")` | `Character` | `character.rpy` |
 | `get_character_by_key(key)` | `Char` | `character.rpy` (role stat container) |
-| `get_name(key)` / `set_name(key, first, last)` / `get_name_str(key)` | name | `helper.rpy` |
+| `get_name(key)` / `set_character_name(key, first, last)` / `get_name_str(key)` | name | `helper.rpy` |
 
 **Related files**
 
 - `game/scripts/character.rpy` — `Char`, `Person`, `get_renpy_char`, `styleOverrides`,
   `load_person`, `load_characters`.
 - `game/scripts/values.rpy` — category `Character`s, static safety nets, `default_names`.
-- `game/scripts/helper.rpy` — `set_name` / `get_name` / `get_name_str`.
+- `game/scripts/helper.rpy` — `set_character_name` / `get_name` / `get_name_str`.
 - `game/scripts/gallery.rpy` — `get_person_value` / `get_person_char`.
 
 **See also:** [Events §11 Characters & dialogue](Events#11-characters--dialogue) ·
